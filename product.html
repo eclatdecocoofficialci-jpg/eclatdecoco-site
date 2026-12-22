@@ -51,6 +51,7 @@
     .detail-section ul { margin: 2px 6px 20px; padding-left: 22px; color: #6a594c; line-height: 1.85; font-size: 15px; }
     .detail-section li { padding: 4px 0; }
     .detail-fit { margin-top: 22px; padding: 14px 18px; background: #f9f4ee; border-radius: 10px; color: #735a44; font-size: 14px; line-height: 1.65; }
+    .detail-fit + .detail-fit { margin-top: 10px; }
     .detail-fit strong { display: block; margin-bottom: 3px; color: #62472d; font-weight: normal; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
     .detail-footer { text-align: center; padding: 30px 15px; background: #f7f1ec; color: #8e7459; font-size: 12px; line-height: 1.8; }
     @media (max-width: 768px) {
@@ -107,11 +108,7 @@
   </main>
 
   <section class="detail-section" id="detailSection" aria-label="Informations sur le produit"></section>
-  <footer class="detail-footer">
-  © 2025 Éclat de Coco Official | Tous droits réservés
-  <br>
-  Abidjan — Côte d’Ivoire
-</footer>
+  <footer class="detail-footer">© 2025 Éclat de Coco Official | Tous droits réservés<br>Abidjan — Côte d’Ivoire</footer>
 
   <script>
     "use strict";
@@ -132,7 +129,8 @@
             "Une mousse au charme botanique pour la toilette quotidienne.",
             "Laisse une agréable sensation de propreté et de fraîcheur."
         ],
-        "audience": "Peaux normales à mixtes · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à mixtes"
     },
     "Bissap Rosé": {
         "ingredients": [
@@ -147,7 +145,8 @@
             "Un rituel floral délicatement parfumé, aux accents de rose.",
             "La texture végétale apporte une touche sensorielle au nettoyage du corps."
         ],
-        "audience": "Peaux normales à mixtes · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à mixtes"
     },
     "Curcuma Doré": {
         "ingredients": [
@@ -161,7 +160,8 @@
             "Une mousse au caractère botanique et à la jolie couleur dorée.",
             "Nettoie la peau et transforme la toilette en un rituel chaleureux."
         ],
-        "audience": "Peaux normales à mixtes · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à mixtes"
     },
     "Velours de Café": {
         "ingredients": [
@@ -175,8 +175,8 @@
             "Les fines particules de café apportent un léger effet exfoliant.",
             "Un rituel gourmand pour une agréable sensation de peau nette et fraîche."
         ],
-        "audience": "Visage · Corps · Peaux non sensibles",
-        "audienceLabel": "Zones d’utilisation"
+        "zones": "Visage · Corps",
+        "skinProfile": "Peaux normales non sensibles"
     },
     "Rose & Vanille": {
         "ingredients": [
@@ -191,7 +191,8 @@
             "Nettoie la peau au quotidien, sans superflu.",
             "Son accord rose-vanille laisse une impression douce et délicieusement gourmande."
         ],
-        "audience": "Peaux normales à mixtes · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à mixtes"
     },
     "Douceur de Coco": {
         "ingredients": [
@@ -204,7 +205,8 @@
             "Une mousse généreuse pour une toilette vivifiante.",
             "Un parfum coco tendre et réconfortant, à savourer sous la douche."
         ],
-        "audience": "Peaux normales à grasses · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à grasses"
     },
     "Câlin d’Orange": {
         "ingredients": [
@@ -218,7 +220,8 @@
             "Un souffle floral et ensoleillé pour égayer le quotidien.",
             "Nettoie le corps avec une mousse délicatement parfumée."
         ],
-        "audience": "Peaux normales à mixtes · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à mixtes"
     },
     "Élixir de Ruche": {
         "ingredients": [
@@ -232,7 +235,8 @@
             "Une création au miel, enveloppante et délicieusement réconfortante.",
             "Apporte une touche gourmande à un rituel de toilette artisanal."
         ],
-        "audience": "Peaux normales à mixtes · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à mixtes"
     },
     "Organique Pur Olive": {
         "ingredients": [
@@ -245,7 +249,8 @@
             "Une toilette inspirée de la simplicité de l’huile d’olive.",
             "Une signature sobre, pour celles et ceux qui aiment les rituels essentiels."
         ],
-        "audience": "Peaux normales à mixtes · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à mixtes"
     },
     "Éclat de Laurier": {
         "ingredients": [
@@ -258,8 +263,8 @@
             "Une mousse végétale pour le nettoyage du corps et du cuir chevelu.",
             "Un rituel botanique aux notes fraîches et naturelles."
         ],
-        "audience": "Corps · Cheveux",
-        "audienceLabel": "Zones d’utilisation"
+        "zones": "Corps · Cheveux",
+        "skinProfile": "Peaux normales à mixtes"
     },
     "Éclat de Romarin": {
         "ingredients": [
@@ -272,8 +277,8 @@
             "Une mousse végétale pour nettoyer le corps et le cuir chevelu.",
             "Une parenthèse de fraîcheur inspirée du romarin."
         ],
-        "audience": "Corps · Cheveux",
-        "audienceLabel": "Zones d’utilisation"
+        "zones": "Corps · Cheveux",
+        "skinProfile": "Peaux normales à mixtes"
     },
     "Nuage Hydratant": {
         "ingredients": [
@@ -288,7 +293,8 @@
             "Laisse un toucher souple, doux et velouté.",
             "Prend soin des zones sujettes à la sécheresse."
         ],
-        "audience": "Peaux normales à sèches · Corps ; visage selon tolérance"
+        "zones": "Visage · Corps",
+        "skinProfile": "Peaux normales à sèches"
     },
     "Masque Capillaire Nourrissant": {
         "ingredients": [
@@ -302,7 +308,9 @@
             "Apporte un toucher plus souple aux longueurs sèches.",
             "Aide au démêlage et offre une sensation de douceur après le rinçage."
         ],
-        "audience": "Cheveux secs, bouclés ou frisés · longueurs et pointes"
+        "zones": "Cheveux · Longueurs et pointes",
+        "skinProfile": "Cheveux secs, bouclés ou frisés",
+        "skinLabel": "Pour quels cheveux ?"
     },
     "Baby Rose": {
         "ingredients": [
@@ -317,7 +325,8 @@
             "Hydrate le corps et laisse la peau délicatement satinée.",
             "Un parfum tendre, aux accents floraux et légèrement gourmands."
         ],
-        "audience": "Peaux normales à sèches · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à sèches"
     },
     "Bubble Gum": {
         "ingredients": [
@@ -332,7 +341,8 @@
             "Apporte une sensation de confort et de souplesse.",
             "Enveloppe la peau d’une signature sucrée, joyeuse et délicate."
         ],
-        "audience": "Peaux normales à sèches · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à sèches"
     },
     "Lotion Câlin d’Orange": {
         "ingredients": [
@@ -346,7 +356,8 @@
             "Aide à préserver une peau douce après la douche.",
             "Offre un parfum floral solaire, lumineux et délicat."
         ],
-        "audience": "Peaux normales à sèches · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à sèches"
     },
     "El Mango": {
         "ingredients": [
@@ -360,7 +371,8 @@
             "Nourrit et assouplit la peau au quotidien.",
             "Un fini velouté dans un rituel inspiré des tropiques."
         ],
-        "audience": "Peaux normales à sèches · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à sèches"
     },
     "Rose & Vanille Butter": {
         "ingredients": [
@@ -374,7 +386,8 @@
             "Nourrit les zones sèches avec une texture fouettée fondante.",
             "Un parfum floral et gourmand, comme une petite attention pour soi."
         ],
-        "audience": "Peaux normales à sèches · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à sèches"
     },
     "Bubble Gum Butter": {
         "ingredients": [
@@ -388,7 +401,8 @@
             "Une chantilly de karité généreuse, pour adoucir les zones sèches.",
             "Un plaisir sucré qui accompagne le rituel du corps."
         ],
-        "audience": "Peaux normales à sèches · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à sèches"
     },
     "Calin d’Orange Butter": {
         "ingredients": [
@@ -402,7 +416,8 @@
             "Apporte du confort aux zones sujettes aux tiraillements.",
             "Dépose une touche parfumée lumineuse et ensoleillée."
         ],
-        "audience": "Peaux normales à sèches · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à sèches"
     },
     "El Mango Butter": {
         "ingredients": [
@@ -416,7 +431,8 @@
             "Nourrit les zones sèches dans une texture aérienne et fondante.",
             "Une parenthèse tropicale au charme délicieusement gourmand."
         ],
-        "audience": "Peaux normales à sèches · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à sèches"
     },
     "Eclat Naturel Coco Butter": {
         "ingredients": [
@@ -430,7 +446,8 @@
             "Assouplit les zones sèches grâce à sa texture riche et fouettée.",
             "Un rituel coco authentique, tendre et réconfortant."
         ],
-        "audience": "Peaux normales à sèches · Corps"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales à sèches"
     },
     "Délice de Mangue": {
         "ingredients": [
@@ -445,7 +462,8 @@
             "Les grains de sucre exfolient la surface de la peau lors d’un massage délicat.",
             "Les huiles apportent un toucher doux et confortable après le rinçage."
         ],
-        "audience": "Peaux normales, non irritées · Corps uniquement"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales non irritées"
     },
     "Cafféchino": {
         "ingredients": [
@@ -460,7 +478,8 @@
             "Une exfoliation gourmande au sucre et au café.",
             "Laisse la peau du corps lisse au toucher après un rinçage soigneux."
         ],
-        "audience": "Peaux normales, non sensibles · Corps uniquement"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales non sensibles"
     },
     "Cheesecake Fondant": {
         "ingredients": [
@@ -474,7 +493,8 @@
             "Exfolie en douceur lorsque les grains sont massés sans pression.",
             "Dépose un toucher soyeux et une délicate note pâtissière."
         ],
-        "audience": "Peaux normales, non irritées · Corps uniquement"
+        "zones": "Corps",
+        "skinProfile": "Peaux normales non irritées"
     },
     "The Revolution of She": {
         "ingredients": [
@@ -487,7 +507,8 @@
             "Un rituel huileux qui apporte confort et souplesse.",
             "Un fini satiné, à doser en petites quantités selon la peau."
         ],
-        "audience": "Profil de peau à confirmer après vérification de la formule"
+        "zones": "Visage",
+        "skinProfile": "Peaux normales à sèches"
     },
     "Sérum Anti-Pellicules": {
         "ingredients": [
@@ -501,7 +522,9 @@
             "Une texture riche en huiles végétales pour le soin des racines.",
             "Accompagne le confort du cuir chevelu ; l’effet antipelliculaire reste à valider."
         ],
-        "audience": "Cuir chevelu · efficacité et tolérance à confirmer"
+        "zones": "Cuir chevelu",
+        "skinProfile": "Cuir chevelu non irrité",
+        "skinLabel": "Pour quel cuir chevelu ?"
     },
     "Sérum Royal Ivoirien": {
         "ingredients": [
@@ -514,7 +537,9 @@
             "Apporte de la souplesse aux longueurs en manque de confort.",
             "Laisse les cheveux plus faciles à discipliner et délicatement brillants."
         ],
-        "audience": "Longueurs sèches, bouclées ou frisées"
+        "zones": "Cheveux · Longueurs et pointes",
+        "skinProfile": "Longueurs sèches, bouclées ou frisées",
+        "skinLabel": "Pour quels cheveux ?"
     }
 };
 
@@ -677,22 +702,20 @@
           buildDetailRow("Ingrédients phares", details.ingredients, true),
           buildDetailRow("Bienfaits", details.benefits, true)
         );
-        if (details.audience) {
+        // Deux informations indépendantes pour aider les clientes à choisir.
+        function addFitBox(label, value) {
+          if (!value) return;
           const fit = document.createElement("div");
           fit.className = "detail-fit";
-          const fitHeading = document.createElement("strong");
-          fitHeading.textContent = details.audienceLabel || (
-            card.dataset.category === "serums-cheveux" || card.dataset.category === "masques"
-              ? "Pour quels cheveux ?"
-              : card.dataset.category === "scrubs"
-                ? "Pour quel usage ?"
-                : "Pour quel type de peau ?"
-          );
-          const fitText = document.createElement("span");
-          fitText.textContent = details.audience;
-          fit.append(fitHeading, fitText);
+          const heading = document.createElement("strong");
+          heading.textContent = label;
+          const text = document.createElement("span");
+          text.textContent = value;
+          fit.append(heading, text);
           section.append(fit);
         }
+        addFitBox("Zones d’utilisation", details.zones);
+        addFitBox(details.skinLabel || "Pour quel type de peau ?", details.skinProfile);
         addButton.disabled = detailStockLimit <= quantityInCart();
         if (addButton.disabled) message.textContent = "Quantité maximale atteinte pour ce produit.";
         updateQuantityButtons();

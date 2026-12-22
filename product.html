@@ -12,7 +12,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fffdfb">
-  <title>Fiche produit | Éclat de Coco</title>
+  <title>Fiche produit | Éclat de Coco Official</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
@@ -56,6 +56,7 @@
     @media (max-width: 768px) {
       .detail-header { padding: 18px 5%; }
       .detail-logo { font-size: 15px; }
+      .detail-back { text-align: right; }
       .detail-wrapper { margin: 20px auto; padding: 0 15px; }
       .detail-grid { grid-template-columns: 1fr; gap: 25px; }
       .detail-photo { border-radius: 10px; }
@@ -66,11 +67,15 @@
       .detail-section summary { font-size: 15px; }
       .detail-section p, .detail-section ul { font-size: 14px; }
     }
+    @media (max-width: 390px) {
+      .detail-logo { font-size: 13px; line-height: 1.3; }
+      .detail-back { font-size: 12px; }
+    }
   </style>
 </head>
 <body>
   <header class="detail-header">
-    <a href="shop.html" class="detail-logo">Éclat de Coco</a>
+    <a href="shop.html" class="detail-logo">Éclat de Coco Official</a>
     <a href="shop.html" class="detail-back">← Retour à la boutique</a>
   </header>
 
@@ -102,7 +107,11 @@
   </main>
 
   <section class="detail-section" id="detailSection" aria-label="Informations sur le produit"></section>
-  <footer class="detail-footer">© Éclat de Coco Official<br>Fabriqué en Côte d’Ivoire</footer>
+  <footer class="detail-footer">
+  © 2025 Éclat de Coco Official | Tous droits réservés
+  <br>
+  Abidjan — Côte d’Ivoire
+</footer>
 
   <script>
     "use strict";
@@ -661,7 +670,7 @@
         document.getElementById("productPrice").textContent =
           price.toLocaleString("fr-FR") + " FCFA" + (format ? " · " + format : "");
         document.getElementById("productDescription").textContent = description;
-        document.title = displayName + " | Éclat de Coco";
+        document.title = displayName + " | Éclat de Coco Official";
 
         const section = document.getElementById("detailSection");
         section.replaceChildren(
@@ -701,6 +710,38 @@
     document.getElementById("plusDetail").addEventListener("click", () => changeDetailQty(1));
     document.getElementById("addDetail").addEventListener("click", addDetailToCart);
     loadProductDetails();
+
+    // Sur mobile : glissement depuis le bord gauche vers la droite
+    // pour revenir à la boutique. Les gestes natifs du navigateur
+    // peuvent prendre la priorité selon le téléphone utilisé.
+    let swipeStartX = null;
+    let swipeStartY = null;
+
+    document.addEventListener("touchstart", function(event) {
+      if (event.touches.length !== 1 || event.touches[0].clientX > 35) {
+        swipeStartX = null;
+        return;
+      }
+      swipeStartX = event.touches[0].clientX;
+      swipeStartY = event.touches[0].clientY;
+    }, { passive: true });
+
+    document.addEventListener("touchend", function(event) {
+      if (swipeStartX === null || event.changedTouches.length !== 1) return;
+      const endTouch = event.changedTouches[0];
+      const dx = endTouch.clientX - swipeStartX;
+      const dy = endTouch.clientY - swipeStartY;
+      swipeStartX = null;
+      swipeStartY = null;
+      if (dx >= 90 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        window.location.href = "shop.html";
+      }
+    }, { passive: true });
+
+    document.addEventListener("touchcancel", function() {
+      swipeStartX = null;
+      swipeStartY = null;
+    });
   </script>
 </body>
 </html>

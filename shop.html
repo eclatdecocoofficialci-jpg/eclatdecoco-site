@@ -1435,7 +1435,37 @@
 </footer>
 
 
-<script src="script.js?v=920000"></script>
+
+<script src="script.js?v=930000"></script>
+
+<!-- LIENS AUTOMATIQUES DES FICHES PRODUITS -->
+<script>
+document.querySelectorAll(
+  ".product-card.product[data-name]"
+).forEach(function(card) {
+
+  const detailsButton = card.querySelector(".details-btn");
+
+  if (!detailsButton) return;
+
+  const productName = card.dataset.name;
+
+  const link = document.createElement("a");
+
+  link.className = "details-btn";
+
+  link.href =
+    "product.html?product=" +
+    encodeURIComponent(productName);
+
+  link.textContent = "Voir les détails";
+
+  detailsButton.replaceWith(link);
+
+});
+</script>
 
 </body>
 </html>
+
+

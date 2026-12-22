@@ -108,7 +108,7 @@
   </div>
 
 <button type="button" class="confirm-btn" id="confirmOrderBtn">
- Confirmé la commande 
+ Confirmé ma commande 
 </button>
   
 </aside>
@@ -299,29 +299,35 @@
 
     <h3>Pétales de Bissap</h3>
 
-    <p class="description">
-      Un savon artisanal aux pétales de bissap soigneusement sélectionnés.
-      Naturellement riche en antioxydants, il aide à raviver l’éclat de la peau,
-      procure une sensation de fraîcheur et laisse la peau douce, propre et délicatement parfumée.
-    </p>
+  <p class="description">
+  Une délicate touche botanique, des pétales de bissap et toute la douceur d’un rituel imaginé avec soin.
+</p>
 
     <div class="product-info">
       <span class="price">4 000 FCFA</span>
     </div>
 
-    <div class="out-stock" id="out-Pétales de Bissao" style="display:none;">
+    <div class="out-stock" id="out-Pétales de Bissap" style="display:none;">
       Rupture de stock
     </div>
 
-    <div class="qty-box">
-      <button id="minus-Pétales de Bissap"
-        onclick="changeQty('Pétales de Bissap',4000,-1)">−</button>
+    <div class="product-actions">
 
-      <span id="qty-Pétales de Bissap">0</span>
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Pétales de Bissap', 4000)">
+    Ajouter au panier
+  </button>
 
-      <button id="plus-Pétales de Bissap"
-        onclick="changeQty('Pétales de Bissap',4000,1)">+</button>
-    </div>
+  <button
+    type="button"
+    class="details-btn"
+    disabled>
+    Voir les détails
+  </button>
+
+</div>
 
   </div>
 </div>
@@ -340,12 +346,9 @@
     <h3>Bissap Rosé</h3>
 
     <p class="description">
-      Un savon artisanal délicatement inspiré du bissap, pensé pour révéler
-      une peau douce, fraîche et naturellement lumineuse. Sa mousse crémeuse
-      nettoie délicatement tout en laissant la peau souple, veloutée et
-      subtilement parfumée.
-    </p>
-
+  Une parenthèse de douceur aux accents de bissap. 
+      Une mousse délicate, un charme subtil et un instant rien qu’à soi.
+</p>
     <div class="product-info">
       <span class="price">3 500 FCFA</span>
     </div>
@@ -389,10 +392,7 @@
     <h3>Curcuma Doré</h3>
 
     <p class="description">
-      Un savon artisanal au curcuma, inspiré des rituels de beauté naturels.
-      Sa formule aide à nettoyer la peau en douceur et à révéler un teint
-      plus frais et lumineux, tout en laissant la peau douce, confortable
-      et délicatement parfumée.
+      Une touche dorée dans votre rituel beauté. Le charme du curcuma dans un savon chaleureux et délicat.
     </p>
 
     <div class="product-info">
@@ -405,21 +405,23 @@
       Rupture de stock
     </div>
 
-    <div class="qty-box">
-      <button
-        id="minus-Curcuma Doré"
-        onclick="changeQty('Curcuma Doré',3000,-1)">
-        −
-      </button>
+    <div class="product-actions">
 
-      <span id="qty-Curcuma Doré">0</span>
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Curcuma Doré', 3000)">
+    Ajouter au panier
+  </button>
 
-      <button
-        id="plus-Curcuma Doré"
-        onclick="changeQty('Curcuma Doré',3000,1)">
-        +
-      </button>
-    </div>
+  <button
+    type="button"
+    class="details-btn"
+    disabled>
+    Voir les détails
+  </button>
+
+</div>
 
   </div>
 </div>
@@ -436,7 +438,7 @@
     <h3>Velours de Café</h3>
 
  <p class="description">
-  Savon au café qui aide à purifier la peau et à révéler son éclat.
+  Un petit plaisir inspiré du café, entre notes gourmandes et douceur veloutée. 
 </p>
 
     <div class="product-info">
@@ -447,15 +449,23 @@
       Rupture de stock
     </div>
 
-    <div class="qty-box">
-      <button id="minus-Velours de Café"
-        onclick="changeQty('Velours de Café',4000,-1)">−</button>
+<div class="product-actions">
 
-      <span id="qty-Velours de Café">0</span>
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Velours de Café', 4000)">
+    Ajouter au panier
+  </button>
 
-      <button id="plus-Velours de Café"
-        onclick="changeQty('Velours de Café',4000,1)">+</button>
-    </div>
+  <button
+    type="button"
+    class="details-btn"
+    disabled>
+    Voir les détails
+  </button>
+
+</div>
 
   </div>
 </div>
@@ -465,7 +475,8 @@
       <div class="product-content">
         <h3>Rose & Vanille</h3>
         <p class="description">
-           Savon floral et gourmand au parfum délicat de rose et de vanille.
+           La délicatesse de la rose rencontre la tendresse de la vanille.
+          Un accord floral et gourmand, tout en douceur.
         </p>
 
         <div class="product-info">
@@ -497,7 +508,8 @@
       <div class="product-content">
         <h3>Douceur de Coco</h3>
        <p class="description">
-  Savon doux et crémeux à la noix de coco, pour une peau souple et confortable.
+  Une caresse de coco, crémeuse et réconfortante.
+  Comme un petit nuage de douceur au quotidien.
 </p>
 
         <div class="product-info">
@@ -506,11 +518,23 @@
 
         <div class="out-stock" id="out-Douceur de Coco" style="display:none;">Rupture de stock</div>
 
-        <div class="qty-box">
-          <button id="minus-Douceur de Coco" onclick="changeQty('Douceur de Coco',2500,-1)">−</button>
-          <span id="qty-Douceur de Coco">0</span>
-          <button id="plus-Douceur de Coco" onclick="changeQty('Douceur de Coco',2500,1)">+</button>
-        </div>
+        <div class="product-actions">
+
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Douceur de Coco', 2500)">
+    Ajouter au panier
+  </button>
+
+  <button
+    type="button"
+    class="details-btn"
+    disabled>
+    Voir les détails
+  </button>
+
+</div>
       </div>
     </div>
 
@@ -520,9 +544,7 @@
       <div class="product-content">
         <h3>Câlin d’Orange</h3>
         <p class="description">
-          Un savon lumineux et réconfortant aux notes d’agrumes,
-          à base d’huile de coco pure, de beurre de karité et d’extrait naturel d’orange.
-          Sa mousse douce enveloppe la peau d’un parfum frais et ensoleillé.
+         Une touche d’orange pétillante, un parfum ensoleillé et cette sensation de fraîcheur qui donne le sourire.
         </p>
 
         <div class="product-info">
@@ -531,11 +553,23 @@
 
         <div class="out-stock" id="out-Câlin d’Orange" style="display:none;">Rupture de stock</div>
 
-        <div class="qty-box">
-          <button id="minus-Câlin d’Orange" onclick="changeQty('Câlin d’Orange',3000,-1)">−</button>
-          <span id="qty-Câlin d’Orange">0</span>
-          <button id="plus-Câlin d’Orange" onclick="changeQty('Câlin d’Orange',3000,1)">+</button>
-        </div>
+      <div class="product-actions">
+
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Câlin d’Orange', 3000)">
+    Ajouter au panier
+  </button>
+
+  <button
+    type="button"
+    class="details-btn"
+    disabled>
+    Voir les détails
+  </button>
+
+</div>
       </div>
     </div>
 
@@ -545,9 +579,8 @@
       <div class="product-content">
         <h3>Élixir de Ruche</h3>
         <p class="description">
-          Un savon riche et nourrissant inspiré des trésors de la ruche,
-          formulé à base d’huile de coco, de miel d’acacia pur
-          et d’extraits naturels de cire et de pépins de ruche.
+          La douceur précieuse du miel d’acacia rencontre un savoir\-faire artisanal.
+          Un rituel enveloppant et raffiné.
         </p>
 
         <div class="product-info">
@@ -556,11 +589,23 @@
 
         <div class="out-stock" id="out-Élixir de Ruche" style="display:none;">Rupture de stock</div>
 
-        <div class="qty-box">
-          <button id="minus-Élixir de Ruche" onclick="changeQty('Élixir de Ruche',2000,-1)">−</button>
-          <span id="qty-Élixir de Ruche">0</span>
-          <button id="plus-Élixir de Ruche" onclick="changeQty('Élixir de Ruche',2000,1)">+</button>
-        </div>
+        <div class="product-actions">
+
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Élixir de Ruche', 2000)">
+    Ajouter au panier
+  </button>
+
+  <button
+    type="button"
+    class="details-btn"
+    disabled>
+    Voir les détails
+  </button>
+
+</div>
       </div>
     </div>
 
@@ -570,9 +615,8 @@
       <div class="product-content">
         <h3>Organique Pur Olive</h3>
         <p class="description">
-          Un savon organique pur à base d’huile d’olive pressée à froid,
-          enrichi en beurre de karité et en huile de coco naturelle.
-          Sa formule douce nettoie la peau sans l’assécher.
+          L’élégance à l’état pur. 
+          L’huile d’olive, le karité et la coco réunis dans une création douce et authentique.
         </p>
   <span class="badge-product badge-best">Best Seller</span>
         <div class="product-info">
@@ -581,11 +625,23 @@
 
         <div class="out-stock" id="out-Organique Pur Olive" style="display:none;">Rupture de stock</div>
 
-        <div class="qty-box">
-          <button id="minus-Organique Pur Olive" onclick="changeQty('Organique Pur Olive',3000,-1)">−</button>
-          <span id="qty-Organique Pur Olive">0</span>
-          <button id="plus-Organique Pur Olive" onclick="changeQty('Organique Pur Olive',3000,1)">+</button>
-        </div>
+        <div class="product-actions">
+
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Organique Pur Olive', 3500)">
+    Ajouter au panier
+  </button>
+
+  <button
+    type="button"
+    class="details-btn"
+    disabled>
+    Voir les détails
+  </button>
+
+</div>
       </div>
     </div>
 
@@ -595,10 +651,7 @@
       <div class="product-content">
         <h3>Éclat de Laurier</h3>
         <p class="description">
-          Un savon purifiant et apaisant inspiré des vertus du laurier,
-          à base d’huile de coco, de beurre de karité et d’extrait naturel
-          de feuilles de laurier. Il aide à nettoyer la peau en douceur
-          tout en laissant une sensation fraîche et équilibrée.
+    Une fraîcheur végétale, un caractère délicat et le plaisir d’un rituel inspiré de la nature.
         </p>
 
         <div class="product-info">
@@ -607,11 +660,23 @@
 
         <div class="out-stock" id="out-Éclat de Laurier" style="display:none;">Rupture de stock</div>
 
-        <div class="qty-box">
-          <button id="minus-Éclat de Laurier" onclick="changeQty('Éclat de Laurier',3000,-1)">−</button>
-          <span id="qty-Éclat de Laurier">0</span>
-          <button id="plus-Éclat de Laurier" onclick="changeQty('Éclat de Laurier',3000,1)">+</button>
-        </div>
+        <div class="product-actions">
+
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Éclat de Laurier', 3000)">
+    Ajouter au panier
+  </button>
+
+  <button
+    type="button"
+    class="details-btn"
+    disabled>
+    Voir les détails
+  </button>
+
+</div>
       </div>
     </div>
 
@@ -621,10 +686,7 @@
       <div class="product-content">
         <h3>Éclat de Romarin</h3>
         <p class="description">
-          Un savon tonifiant et purifiant aux notes végétales,
-          formulé à base d’huile de coco, de beurre de karité
-          et d’extrait naturel de romarin. Il réveille l’éclat de la peau
-          et procure une sensation de fraîcheur naturelle.
+         Un souffle de fraîcheur aromatique, entre simplicité botanique et élégance naturelle.
         </p>
 
         <div class="product-info">
@@ -633,11 +695,23 @@
 
         <div class="out-stock" id="out-Éclat de Romarin" style="display:none;">Rupture de stock</div>
 
-        <div class="qty-box">
-          <button id="minus-Éclat de Romarin" onclick="changeQty('Éclat de Romarin',3000,-1)">−</button>
-          <span id="qty-Éclat de Romarin">0</span>
-          <button id="plus-Éclat de Romarin" onclick="changeQty('Éclat de Romarin',3000,1)">+</button>
-        </div>
+        <div class="product-actions">
+
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Éclat de Romarin', 3000)">
+    Ajouter au panier
+  </button>
+
+  <button
+    type="button"
+    class="details-btn"
+    disabled>
+    Voir les détails
+  </button>
+
+</div>
       </div>
     </div>
 <!-- CRÈME NUAGE HYDRATANT -->
@@ -663,11 +737,18 @@
 
     <div class="out-stock" id="out-Nuage Hydratant" style="display:none;">Rupture de stock</div>
 
-    <div class="qty-box">
-      <button id="minus-Nuage Hydratant" onclick="changeQty('Nuage Hydratant',5000,-1)">−</button>
-      <span id="qty-Nuage Hydratant">0</span>
-      <button id="plus-Nuage Hydratant" onclick="changeQty('Nuage Hydratant',5000,1)">+</button>
-    </div>
+    <div class="product-actions">
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Nuage Hydratant', 5000)">
+    Ajouter au panier
+  </button>
+
+  <button type="button" class="details-btn" disabled>
+    Voir les détails
+  </button>
+</div>
   </div>
 </div>
     <div class="product-card product" data-category="masques" data-name="Masque Capillaire Nourrissant">
@@ -697,11 +778,18 @@
           Rupture de stock
         </div>
 
-        <div class="qty-box">
-          <button id="minus-Masque Capillaire Nourrissant" onclick="changeQty('Masque Capillaire Nourrissant',10000,-1)">−</button>
-          <span id="qty-Masque Capillaire Nourrissant">0</span>
-          <button id="plus-Masque Capillaire Nourrissant" onclick="changeQty('Masque Capillaire Nourrissant',10000,1)">+</button>
-        </div>
+        <div class="product-actions">
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Masque Capillaire Nourrissant', 10000)">
+    Ajouter au panier
+  </button>
+
+  <button type="button" class="details-btn" disabled>
+    Voir les détails
+  </button>
+</div>
       </div>
     </div>
 
@@ -714,8 +802,8 @@
         <h3>Baby Rose</h3>
 
         <p class="description">
-          Une harmonie délicate entre fleur et gourmandise. La rose fraîchement éclot
-          rencontre la douceur de la vanille pour une peau hydratée, lisse et élégante.
+          Une harmonie délicate entre fleur et gourmandise. 
+          La rose rencontre la douceur de la vanille pour une peau hydratée, lisse et élégante.
         </p>
 
         <div class="product-info">
@@ -726,11 +814,23 @@
 
         <div class="out-stock" id="out-Baby Rose" style="display:none;">Rupture de stock</div>
 
-        <div class="qty-box">
-          <button id="minus-Baby Rose" onclick="changeQty('Baby Rose',5000,-1)">−</button>
-          <span id="qty-Baby Rose">0</span>
-          <button id="plus-Baby Rose" onclick="changeQty('Baby Rose',5000,1)">+</button>
-        </div>
+        <div class="product-actions">
+
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Baby Rose', 5000)">
+    Ajouter au panier
+  </button>
+
+  <button
+    type="button"
+    class="details-btn"
+    disabled>
+    Voir les détails
+  </button>
+
+</div>
       </div>
     </div>
 
@@ -743,8 +843,8 @@
         <h3>Bubble Gum</h3>
 
         <p class="description">
-          Une signature moderne, douce et irrésistiblement addictive. Sa texture légère
-          hydrate la peau et laisse un sillage sucré, discret et raffiné.
+          Une signature moderne, douce et irrésistiblement addictive. 
+          Sa texture légère hydrate la peau et laisse un sillage sucré, discret et raffiné.
         </p>
 
         <div class="product-info">
@@ -755,11 +855,23 @@
 
         <div class="out-stock" id="out-Bubble Gum" style="display:none;">Rupture de stock</div>
 
-        <div class="qty-box">
-          <button id="minus-Bubble Gum" onclick="changeQty('Bubble Gum',5000,-1)">−</button>
-          <span id="qty-Bubble Gum">0</span>
-          <button id="plus-Bubble Gum" onclick="changeQty('Bubble Gum',5000,1)">+</button>
-        </div>
+        <div class="product-actions">
+
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Bubble Gum', 5000)">
+    Ajouter au panier
+  </button>
+
+  <button
+    type="button"
+    class="details-btn"
+    disabled>
+    Voir les détails
+  </button>
+
+</div>
       </div>
     </div>
 
@@ -784,11 +896,23 @@
           Rupture de stock
         </div>
 
-        <div class="qty-box">
-          <button id="minus-Lotion Câlin d’Orange" onclick="changeQty('Lotion Câlin d’Orange',5000,-1)">−</button>
-          <span id="qty-Lotion Câlin d’Orange">0</span>
-          <button id="plus-Lotion Câlin d’Orange" onclick="changeQty('Lotion Câlin d’Orange',5000,1)">+</button>
-        </div>
+        <div class="product-actions">
+
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Lotion Câlin d’Orange', 5000)">
+    Ajouter au panier
+  </button>
+
+  <button
+    type="button"
+    class="details-btn"
+    disabled>
+    Voir les détails
+  </button>
+
+</div>
       </div>
     </div>
 
@@ -813,11 +937,23 @@
 
         <div class="out-stock" id="out-El Mango" style="display:none;">Rupture de stock</div>
 
-        <div class="qty-box">
-          <button id="minus-El Mango" onclick="changeQty('El Mango',5000,-1)">−</button>
-          <span id="qty-El Mango">0</span>
-          <button id="plus-El Mango" onclick="changeQty('El Mango',5000,1)">+</button>
-        </div>
+        <div class="product-actions">
+
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'El Mango', 5000)">
+    Ajouter au panier
+  </button>
+
+  <button
+    type="button"
+    class="details-btn"
+    disabled>
+    Voir les détails
+  </button>
+
+</div>
       </div>
     </div>
 
@@ -839,11 +975,18 @@
 
     <p class="format">250 G</p>
 
-    <div class="qty-box">
-      <button onclick="changeQty('Rose & Vanille Butter',10000,-1)">−</button>
-      <span id="qty-Rose & Vanille Butter">0</span>
-      <button onclick="changeQty('Rose & Vanille Butter',10000,1)">+</button>
-    </div>
+    <div class="product-actions">
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Rose & Vanille Butter', 10000)">
+    Ajouter au panier
+  </button>
+
+  <button type="button" class="details-btn" disabled>
+    Voir les détails
+  </button>
+</div>
   </div>
 </div>
 
@@ -865,11 +1008,18 @@
 
     <p class="format">250 G</p>
 
-    <div class="qty-box">
-      <button onclick="changeQty('Bubble Gum Butter',10000,-1)">−</button>
-      <span id="qty-Bubble Gum Butter">0</span>
-      <button onclick="changeQty('Bubble Gum Butter',10000,1)">+</button>
-    </div>
+    <div class="product-actions">
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Bubble Gum Butter', 10000)">
+    Ajouter au panier
+  </button>
+
+  <button type="button" class="details-btn" disabled>
+    Voir les détails
+  </button>
+</div>
   </div>
 </div>
 
@@ -891,11 +1041,18 @@
 
     <p class="format">250 G</p>
 
-    <div class="qty-box">
-      <button onclick="changeQty('Calin d’Orange Butter',10000,-1)">−</button>
-      <span id="qty-Calin d’Orange Butter">0</span>
-      <button onclick="changeQty('Calin d’Orange Butter',10000,1)">+</button>
-    </div>
+    <div class="product-actions">
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Calin d’Orange Butter', 10000)">
+    Ajouter au panier
+  </button>
+
+  <button type="button" class="details-btn" disabled>
+    Voir les détails
+  </button>
+</div>
   </div>
 </div>
 
@@ -917,11 +1074,18 @@
 
     <p class="format">250 G</p>
 
-    <div class="qty-box">
-      <button onclick="changeQty('El Mango Butter',10000,-1)">−</button>
-      <span id="qty-El Mango Butter">0</span>
-      <button onclick="changeQty('El Mango Butter',10000,1)">+</button>
-    </div>
+    <div class="product-actions">
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'El Mango Butter', 10000)">
+    Ajouter au panier
+  </button>
+
+  <button type="button" class="details-btn" disabled>
+    Voir les détails
+  </button>
+</div>
   </div>
 </div>
 
@@ -943,11 +1107,18 @@
 
     <p class="format">250 G</p>
 
-    <div class="qty-box">
-      <button onclick="changeQty('Eclat Naturel Coco Butter',10000,-1)">−</button>
-      <span id="qty-Eclat Naturel Coco Butter">0</span>
-      <button onclick="changeQty('Eclat Naturel Coco Butter',10000,1)">+</button>
-    </div>
+    <div class="product-actions">
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Eclat Naturel Coco Butter', 10000)">
+    Ajouter au panier
+  </button>
+
+  <button type="button" class="details-btn" disabled>
+    Voir les détails
+  </button>
+</div>
   </div>
 </div>
 
@@ -974,11 +1145,18 @@
 
     <div class="out-stock" id="out-Délice de Mangue" style="display:none;">Rupture de stock</div>
 
-    <div class="qty-box">
-      <button id="minus-Délice de Mangue" onclick="changeQty('Délice de Mangue',6000,-1)">−</button>
-      <span id="qty-Délice de Mangue">0</span>
-      <button id="plus-Délice de Mangue" onclick="changeQty('Délice de Mangue',6000,1)">+</button>
-    </div>
+    <div class="product-actions">
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Délice de Mangue', 6000)">
+    Ajouter au panier
+  </button>
+
+  <button type="button" class="details-btn" disabled>
+    Voir les détails
+  </button>
+</div>
   </div>
 </div>
 <!-- SCRUB CAFFÉCHINO -->
@@ -1004,11 +1182,18 @@
 
     <div class="out-stock" id="out-Cafféchino" style="display:none;">Rupture de stock</div>
 
-    <div class="qty-box">
-      <button id="minus-Cafféchino" onclick="changeQty('Cafféchino',6000,-1)">−</button>
-      <span id="qty-Cafféchino">0</span>
-      <button id="plus-Cafféchino" onclick="changeQty('Cafféchino',6000,1)">+</button>
-    </div>
+    <div class="product-actions">
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Cafféchino', 6000)">
+    Ajouter au panier
+  </button>
+
+  <button type="button" class="details-btn" disabled>
+    Voir les détails
+  </button>
+</div>
   </div>
 </div>
     <!-- SÉRUM VISAGE THE REVOLUTION OF SHE -->
@@ -1034,11 +1219,18 @@
 
     <div class="out-stock" id="out-The Revolution of She" style="display:none;">Rupture de stock</div>
 
-    <div class="qty-box">
-      <button id="minus-The Revolution of She" onclick="changeQty('The Revolution of She',12000,-1)">−</button>
-      <span id="qty-The Revolution of She">0</span>
-      <button id="plus-The Revolution of She" onclick="changeQty('The Revolution of She',12000,1)">+</button>
-    </div>
+  <div class="product-actions">
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'The Revolution of She', 12000)">
+    Ajouter au panier
+  </button>
+
+  <button type="button" class="details-btn" disabled>
+    Voir les détails
+  </button>
+</div>
   </div>
 </div>
 <!-- SÉRUM ANTI-PELLICULES -->
@@ -1065,11 +1257,18 @@
 
     <div class="out-stock" id="out-Sérum Anti-Pellicules" style="display:none;">Rupture de stock</div>
 
-    <div class="qty-box">
-      <button id="minus-Sérum Anti-Pellicules" onclick="changeQty('Sérum Anti-Pellicules',10000,-1)">−</button>
-      <span id="qty-Sérum Anti-Pellicules">0</span>
-      <button id="plus-Sérum Anti-Pellicules" onclick="changeQty('Sérum Anti-Pellicules',10000,1)">+</button>
-    </div>
+    <div class="product-actions">
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Sérum Anti-Pellicules', 10000)">
+    Ajouter au panier
+  </button>
+
+  <button type="button" class="details-btn" disabled>
+    Voir les détails
+  </button>
+</div>
   </div>
 </div>
 
@@ -1097,11 +1296,18 @@
 
     <div class="out-stock" id="out-Sérum Royal Ivoirien" style="display:none;">Rupture de stock</div>
 
-    <div class="qty-box">
-      <button id="minus-Sérum Royal Ivoirien" onclick="changeQty('Sérum Royal Ivoirien',12000,-1)">−</button>
-      <span id="qty-Sérum Royal Ivoirien">0</span>
-      <button id="plus-Sérum Royal Ivoirien" onclick="changeQty('Sérum Royal Ivoirien',12000,1)">+</button>
-    </div>
+    <div class="product-actions">
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Sérum Royal Ivoirien', 12000)">
+    Ajouter au panier
+  </button>
+
+  <button type="button" class="details-btn" disabled>
+    Voir les détails
+  </button>
+</div>
   </div>
 </div>
 <!-- SCRUB CHEESECAKE FONDANT -->
@@ -1127,12 +1333,18 @@
 
     <div class="out-stock" id="out-Cheesecake Fondant" style="display:none;">Rupture de stock</div>
 
-    <div class="qty-box">
-      <button id="minus-Cheesecake Fondant" onclick="changeQty('Cheesecake Fondant',6000,-1)">−</button>
-      <span id="qty-Cheesecake Fondant">0</span>
-      <button id="plus-Cheesecake Fondant" onclick="changeQty('Cheesecake Fondant',6000,1)">+</button>
-    </div>
-  </div>
+    <div class="product-actions">
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Cheesecake Fondant', 6000)">
+    Ajouter au panier
+  </button>
+
+  <button type="button" class="details-btn" disabled>
+    Voir les détails
+  </button>
+</div>
 </div>
 </div>
 </section>

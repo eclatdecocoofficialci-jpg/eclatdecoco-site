@@ -1235,3 +1235,7 @@ footer{
   touch-action:manipulation !important;
   cursor:pointer !important;
 }
+/* MASQUER L'ANCIENNE SECTION BEST SELLERS */
+.best-sellers {
+  display: none !important;
+}

@@ -52,7 +52,6 @@
     .detail-section li { padding: 4px 0; }
     .detail-fit { margin-top: 22px; padding: 14px 18px; background: #f9f4ee; border-radius: 10px; color: #735a44; font-size: 14px; line-height: 1.65; }
     .detail-fit strong { display: block; margin-bottom: 3px; color: #62472d; font-weight: normal; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
-    .detail-footnote { margin: 14px 6px 0; color: #8f8071; font-size: 12px; line-height: 1.6; }
     .detail-footer { text-align: center; padding: 30px 15px; background: #f7f1ec; color: #8e7459; font-size: 12px; line-height: 1.8; }
     @media (max-width: 768px) {
       .detail-header { padding: 18px 5%; }
@@ -112,396 +111,402 @@
        Il s'agit d'ingrédients MIS EN AVANT, et non de la liste INCI complète.
        Vérifier chaque recette et chaque lot avant publication. */
     const detailData = {
-      "Pétales de Bissap": {
-            "ingredients": [
-                  "Infusion de bissap séché",
-                  "Huile de coco",
-                  "Huile d’olive",
-                  "Beurre de karité"
-            ],
-            "benefits": [
-                  "Une mousse au charme botanique pour la toilette quotidienne.",
-                  "Laisse une agréable sensation de propreté et de fraîcheur."
-            ],
-            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
-      },
-      "Bissap Rosé": {
-            "ingredients": [
-                  "Beurre de karité",
-                  "Poudre de rose",
-                  "Pépins de bissap",
-                  "Parfum aux notes de rose",
-                  "Colorant cosmétique",
-                  "Vitamine E"
-            ],
-            "benefits": [
-                  "Un rituel floral délicatement parfumé, aux accents de rose.",
-                  "La texture végétale apporte une touche sensorielle au nettoyage du corps."
-            ],
-            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
-      },
-      "Curcuma Doré": {
-            "ingredients": [
-                  "Poudre de curcuma",
-                  "Beurre de karité",
-                  "Huile de coco",
-                  "Huile de ricin",
-                  "Vitamine E"
-            ],
-            "benefits": [
-                  "Une mousse au caractère botanique et à la jolie couleur dorée.",
-                  "Nettoie la peau et transforme la toilette en un rituel chaleureux."
-            ],
-            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
-      },
-      "Velours de Café": {
-            "ingredients": [
-                  "Café fraîchement moulu",
-                  "Beurre de karité",
-                  "Huile de coco",
-                  "Huile de carotte",
-                  "Vitamine E"
-            ],
-            "benefits": [
-                  "Les particules de café offrent un léger effet gommant sur le corps.",
-                  "Une toilette gourmande, inspirée des notes profondes du café."
-            ],
-            "audience": "Peaux normales, non sensibles · corps (léger effet exfoliant)"
-      },
-      "Rose & Vanille": {
-            "ingredients": [
-                  "Beurre de karité",
-                  "Huile de coco",
-                  "Poudre de rose",
-                  "Parfum aux notes de rose et de vanille",
-                  "Colorant cosmétique",
-                  "Vitamine E"
-            ],
-            "benefits": [
-                  "Nettoie la peau au quotidien, sans superflu.",
-                  "Son accord rose-vanille laisse une impression douce et délicieusement gourmande."
-            ],
-            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
-      },
-      "Douceur de Coco": {
-            "ingredients": [
-                  "Huile de coco",
-                  "Beurre de karité",
-                  "Vitamine E",
-                  "Parfum aux notes de noix de coco"
-            ],
-            "benefits": [
-                  "Une mousse généreuse pour une toilette vivifiante.",
-                  "Un parfum coco tendre et réconfortant, à savourer sous la douche."
-            ],
-            "audience": "Peaux normales à grasses · corps (à confirmer selon le surgras)"
-      },
-      "Câlin d’Orange": {
-            "ingredients": [
-                  "Huile de coco",
-                  "Orange séchée",
-                  "Parfum aux notes de fleur d’oranger",
-                  "Colorant cosmétique",
-                  "Vitamine E"
-            ],
-            "benefits": [
-                  "Un souffle floral et ensoleillé pour égayer le quotidien.",
-                  "Nettoie le corps avec une mousse délicatement parfumée."
-            ],
-            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
-      },
-      "Élixir de Ruche": {
-            "ingredients": [
-                  "Miel",
-                  "Beurre de karité",
-                  "Huile d’avocat",
-                  "Huile de coco",
-                  "Vitamine E"
-            ],
-            "benefits": [
-                  "Une création au miel, enveloppante et délicieusement réconfortante.",
-                  "Apporte une touche gourmande à un rituel de toilette artisanal."
-            ],
-            "audience": "Peaux normales à mixtes · corps (contient du miel)"
-      },
-      "Organique Pur Olive": {
-            "ingredients": [
-                  "Huile d’olive",
-                  "Vitamine E",
-                  "Parfum",
-                  "Colorant cosmétique"
-            ],
-            "benefits": [
-                  "Une toilette inspirée de la simplicité de l’huile d’olive.",
-                  "Une signature sobre, pour celles et ceux qui aiment les rituels essentiels."
-            ],
-            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
-      },
-      "Éclat de Laurier": {
-            "ingredients": [
-                  "Infusion de laurier",
-                  "Huile d’olive",
-                  "Beurre de karité",
-                  "Vitamine E"
-            ],
-            "benefits": [
-                  "Une note végétale fraîche pour réveiller la routine du bain.",
-                  "Nettoie le corps et laisse une sensation agréable après le rinçage."
-            ],
-            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
-      },
-      "Éclat de Romarin": {
-            "ingredients": [
-                  "Extrait de romarin",
-                  "Huile de coco",
-                  "Beurre de karité",
-                  "Vitamine E"
-            ],
-            "benefits": [
-                  "Un rituel aromatique au caractère végétal affirmé.",
-                  "Une toilette fraîche, simple et élégante au quotidien."
-            ],
-            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
-      },
-      "Nuage Hydratant": {
-            "ingredients": [
-                  "Beurre de karité",
-                  "Huile de coco",
-                  "Huile d’avocat",
-                  "Vitamine E",
-                  "Parfum délicat"
-            ],
-            "benefits": [
-                  "Hydrate et aide à maintenir le confort de la peau.",
-                  "Laisse un toucher souple, doux et velouté.",
-                  "Prend soin des zones sujettes à la sécheresse."
-            ],
-            "audience": "Peaux normales à sèches · corps ; visage selon tolérance"
-      },
-      "Masque Capillaire Nourrissant": {
-            "ingredients": [
-                  "Huile d’argan",
-                  "Huile d’avocat",
-                  "Huile d’amande douce",
-                  "Huile de coco",
-                  "Vitamine E"
-            ],
-            "benefits": [
-                  "Apporte un toucher plus souple aux longueurs sèches.",
-                  "Aide au démêlage et offre une sensation de douceur après le rinçage."
-            ],
-            "audience": "Cheveux secs, bouclés ou frisés · longueurs et pointes"
-      },
-      "Baby Rose": {
-            "ingredients": [
-                  "Huile de rose musquée",
-                  "Extrait floral",
-                  "Vitamine E",
-                  "Parfum aux notes florales",
-                  "Colorant cosmétique"
-            ],
-            "benefits": [
-                  "Hydrate le corps et laisse la peau délicatement satinée.",
-                  "Un parfum tendre, aux accents floraux et légèrement gourmands."
-            ],
-            "audience": "Peaux normales à sèches · corps"
-      },
-      "Bubble Gum": {
-            "ingredients": [
-                  "Huile de coco",
-                  "Huile d’amande douce",
-                  "Vitamine E",
-                  "Parfum aux notes sucrées",
-                  "Colorant cosmétique"
-            ],
-            "benefits": [
-                  "Apporte une sensation de confort et de souplesse.",
-                  "Enveloppe la peau d’une signature sucrée, joyeuse et délicate."
-            ],
-            "audience": "Peaux normales à sèches · corps"
-      },
-      "Lotion Câlin d’Orange": {
-            "ingredients": [
-                  "Huile d’olive",
-                  "Beurre de karité",
-                  "Vitamine E",
-                  "Parfum aux notes de fleur d’oranger",
-                  "Colorant cosmétique"
-            ],
-            "benefits": [
-                  "Aide à préserver une peau douce après la douche.",
-                  "Offre un parfum floral solaire, lumineux et délicat."
-            ],
-            "audience": "Peaux normales à sèches · corps"
-      },
-      "El Mango": {
-            "ingredients": [
-                  "Extrait de mangue",
-                  "Huile de jojoba",
-                  "Huile de carotte",
-                  "Beurre de karité",
-                  "Vitamine E"
-            ],
-            "benefits": [
-                  "Nourrit et assouplit la peau au quotidien.",
-                  "Un fini velouté dans un rituel inspiré des tropiques."
-            ],
-            "audience": "Peaux normales à sèches · corps"
-      },
-      "Rose & Vanille Butter": {
-            "ingredients": [
-                  "Beurre de karité",
-                  "Huile de coco",
-                  "Huile d’olive",
-                  "Vitamine E",
-                  "Parfum rose et vanille"
-            ],
-            "benefits": [
-                  "Nourrit les zones sèches avec une texture fouettée fondante.",
-                  "Un parfum floral et gourmand, comme une petite attention pour soi."
-            ],
-            "audience": "Peaux normales à sèches · corps"
-      },
-      "Bubble Gum Butter": {
-            "ingredients": [
-                  "Beurre de karité",
-                  "Huile de coco",
-                  "Huile d’olive",
-                  "Vitamine E",
-                  "Parfum Bubble Gum"
-            ],
-            "benefits": [
-                  "Une chantilly de karité généreuse, pour adoucir les zones sèches.",
-                  "Un plaisir sucré qui accompagne le rituel du corps."
-            ],
-            "audience": "Peaux normales à sèches · corps"
-      },
-      "Calin d’Orange Butter": {
-            "ingredients": [
-                  "Beurre de karité",
-                  "Huile de coco",
-                  "Huile d’olive",
-                  "Vitamine E",
-                  "Parfum aux notes d’orange"
-            ],
-            "benefits": [
-                  "Apporte du confort aux zones sujettes aux tiraillements.",
-                  "Dépose une touche parfumée lumineuse et ensoleillée."
-            ],
-            "audience": "Peaux normales à sèches · corps"
-      },
-      "El Mango Butter": {
-            "ingredients": [
-                  "Beurre de karité",
-                  "Huile de coco",
-                  "Huile d’olive",
-                  "Vitamine E",
-                  "Parfum aux notes de mangue"
-            ],
-            "benefits": [
-                  "Nourrit les zones sèches dans une texture aérienne et fondante.",
-                  "Une parenthèse tropicale au charme délicieusement gourmand."
-            ],
-            "audience": "Peaux normales à sèches · corps"
-      },
-      "Eclat Naturel Coco Butter": {
-            "ingredients": [
-                  "Beurre de karité",
-                  "Huile de coco",
-                  "Huile d’olive",
-                  "Vitamine E",
-                  "Parfum aux notes de coco"
-            ],
-            "benefits": [
-                  "Assouplit les zones sèches grâce à sa texture riche et fouettée.",
-                  "Un rituel coco authentique, tendre et réconfortant."
-            ],
-            "audience": "Peaux normales à sèches · corps"
-      },
-      "Délice de Mangue": {
-            "ingredients": [
-                  "Sucre fin",
-                  "Huile de coco",
-                  "Huile de carotte",
-                  "Glycérine",
-                  "Parfum aux notes de mangue",
-                  "Colorant cosmétique"
-            ],
-            "benefits": [
-                  "Les grains de sucre exfolient la surface de la peau lors d’un massage délicat.",
-                  "Les huiles apportent un toucher doux et confortable après le rinçage."
-            ],
-            "audience": "Peaux normales, non irritées · corps uniquement"
-      },
-      "Cafféchino": {
-            "ingredients": [
-                  "Sucre fin",
-                  "Café fraîchement moulu",
-                  "Huile de carotte",
-                  "Huile d’avocat",
-                  "Vitamine E",
-                  "Parfum aux notes de café"
-            ],
-            "benefits": [
-                  "Une exfoliation gourmande au sucre et au café.",
-                  "Laisse la peau du corps lisse au toucher après un rinçage soigneux."
-            ],
-            "audience": "Peaux normales, non sensibles · corps uniquement"
-      },
-      "Cheesecake Fondant": {
-            "ingredients": [
-                  "Sucre fin",
-                  "Huile de coco",
-                  "Huile de rose musquée",
-                  "Vitamine E",
-                  "Parfum aux notes de cheesecake"
-            ],
-            "benefits": [
-                  "Exfolie en douceur lorsque les grains sont massés sans pression.",
-                  "Dépose un toucher soyeux et une délicate note pâtissière."
-            ],
-            "audience": "Peaux normales, non irritées · corps uniquement"
-      },
-      "The Revolution of She": {
-            "ingredients": [
-                  "Huile de coco",
-                  "Huile d’amande douce",
-                  "Beurre de karité",
-                  "Vitamine E"
-            ],
-            "benefits": [
-                  "Un rituel huileux qui apporte confort et souplesse.",
-                  "Un fini satiné, à doser en petites quantités selon la peau."
-            ],
-            "audience": "Profil de peau à confirmer après vérification de la formule"
-      },
-      "Sérum Anti-Pellicules": {
-            "ingredients": [
-                  "Huile de jojoba",
-                  "Huile d’olive",
-                  "Huile de coco",
-                  "Beurre de karité",
-                  "Protéine de riz"
-            ],
-            "benefits": [
-                  "Une texture riche en huiles végétales pour le soin des racines.",
-                  "Accompagne le confort du cuir chevelu ; l’effet antipelliculaire reste à valider."
-            ],
-            "audience": "Cuir chevelu · efficacité et tolérance à confirmer"
-      },
-      "Sérum Royal Ivoirien": {
-            "ingredients": [
-                  "Huile de coco",
-                  "Huile d’olive",
-                  "Beurre de karité",
-                  "Vitamine E"
-            ],
-            "benefits": [
-                  "Apporte de la souplesse aux longueurs en manque de confort.",
-                  "Laisse les cheveux plus faciles à discipliner et délicatement brillants."
-            ],
-            "audience": "Longueurs sèches, bouclées ou frisées"
-      }
+    "Pétales de Bissap": {
+        "ingredients": [
+            "Infusion de bissap séché",
+            "Huile de coco",
+            "Huile d’olive",
+            "Beurre de karité",
+            "Vitamine E"
+        ],
+        "benefits": [
+            "Une mousse au charme botanique pour la toilette quotidienne.",
+            "Laisse une agréable sensation de propreté et de fraîcheur."
+        ],
+        "audience": "Peaux normales à mixtes · Corps"
+    },
+    "Bissap Rosé": {
+        "ingredients": [
+            "Beurre de karité",
+            "Poudre de rose",
+            "Pépins de bissap",
+            "Parfum aux notes de rose",
+            "Colorant cosmétique",
+            "Vitamine E"
+        ],
+        "benefits": [
+            "Un rituel floral délicatement parfumé, aux accents de rose.",
+            "La texture végétale apporte une touche sensorielle au nettoyage du corps."
+        ],
+        "audience": "Peaux normales à mixtes · Corps"
+    },
+    "Curcuma Doré": {
+        "ingredients": [
+            "Poudre de curcuma",
+            "Beurre de karité",
+            "Huile de coco",
+            "Huile de ricin",
+            "Vitamine E"
+        ],
+        "benefits": [
+            "Une mousse au caractère botanique et à la jolie couleur dorée.",
+            "Nettoie la peau et transforme la toilette en un rituel chaleureux."
+        ],
+        "audience": "Peaux normales à mixtes · Corps"
+    },
+    "Velours de Café": {
+        "ingredients": [
+            "Café fraîchement moulu",
+            "Beurre de karité",
+            "Huile de coco",
+            "Huile de carotte",
+            "Vitamine E"
+        ],
+        "benefits": [
+            "Les fines particules de café apportent un léger effet exfoliant.",
+            "Un rituel gourmand pour une agréable sensation de peau nette et fraîche."
+        ],
+        "audience": "Visage · Corps · Peaux non sensibles",
+        "audienceLabel": "Zones d’utilisation"
+    },
+    "Rose & Vanille": {
+        "ingredients": [
+            "Beurre de karité",
+            "Huile de coco",
+            "Poudre de rose",
+            "Parfum aux notes de rose et de vanille",
+            "Colorant cosmétique",
+            "Vitamine E"
+        ],
+        "benefits": [
+            "Nettoie la peau au quotidien, sans superflu.",
+            "Son accord rose-vanille laisse une impression douce et délicieusement gourmande."
+        ],
+        "audience": "Peaux normales à mixtes · Corps"
+    },
+    "Douceur de Coco": {
+        "ingredients": [
+            "Huile de coco",
+            "Beurre de karité",
+            "Vitamine E",
+            "Parfum aux notes de noix de coco"
+        ],
+        "benefits": [
+            "Une mousse généreuse pour une toilette vivifiante.",
+            "Un parfum coco tendre et réconfortant, à savourer sous la douche."
+        ],
+        "audience": "Peaux normales à grasses · Corps"
+    },
+    "Câlin d’Orange": {
+        "ingredients": [
+            "Huile de coco",
+            "Orange séchée",
+            "Parfum aux notes de fleur d’oranger",
+            "Colorant cosmétique",
+            "Vitamine E"
+        ],
+        "benefits": [
+            "Un souffle floral et ensoleillé pour égayer le quotidien.",
+            "Nettoie le corps avec une mousse délicatement parfumée."
+        ],
+        "audience": "Peaux normales à mixtes · Corps"
+    },
+    "Élixir de Ruche": {
+        "ingredients": [
+            "Miel",
+            "Beurre de karité",
+            "Huile d’avocat",
+            "Huile de coco",
+            "Vitamine E"
+        ],
+        "benefits": [
+            "Une création au miel, enveloppante et délicieusement réconfortante.",
+            "Apporte une touche gourmande à un rituel de toilette artisanal."
+        ],
+        "audience": "Peaux normales à mixtes · Corps"
+    },
+    "Organique Pur Olive": {
+        "ingredients": [
+            "Huile d’olive",
+            "Vitamine E",
+            "Parfum",
+            "Colorant naturel"
+        ],
+        "benefits": [
+            "Une toilette inspirée de la simplicité de l’huile d’olive.",
+            "Une signature sobre, pour celles et ceux qui aiment les rituels essentiels."
+        ],
+        "audience": "Peaux normales à mixtes · Corps"
+    },
+    "Éclat de Laurier": {
+        "ingredients": [
+            "Infusion de laurier",
+            "Huile d’olive",
+            "Beurre de karité",
+            "Vitamine E"
+        ],
+        "benefits": [
+            "Une mousse végétale pour le nettoyage du corps et du cuir chevelu.",
+            "Un rituel botanique aux notes fraîches et naturelles."
+        ],
+        "audience": "Corps · Cheveux",
+        "audienceLabel": "Zones d’utilisation"
+    },
+    "Éclat de Romarin": {
+        "ingredients": [
+            "Extrait de romarin",
+            "Huile de coco",
+            "Beurre de karité",
+            "Vitamine E"
+        ],
+        "benefits": [
+            "Une mousse végétale pour nettoyer le corps et le cuir chevelu.",
+            "Une parenthèse de fraîcheur inspirée du romarin."
+        ],
+        "audience": "Corps · Cheveux",
+        "audienceLabel": "Zones d’utilisation"
+    },
+    "Nuage Hydratant": {
+        "ingredients": [
+            "Beurre de karité",
+            "Huile de coco",
+            "Huile d’avocat",
+            "Vitamine E",
+            "Parfum délicat"
+        ],
+        "benefits": [
+            "Hydrate et aide à maintenir le confort de la peau.",
+            "Laisse un toucher souple, doux et velouté.",
+            "Prend soin des zones sujettes à la sécheresse."
+        ],
+        "audience": "Peaux normales à sèches · Corps ; visage selon tolérance"
+    },
+    "Masque Capillaire Nourrissant": {
+        "ingredients": [
+            "Huile d’argan",
+            "Huile d’avocat",
+            "Huile d’amande douce",
+            "Huile de coco",
+            "Vitamine E"
+        ],
+        "benefits": [
+            "Apporte un toucher plus souple aux longueurs sèches.",
+            "Aide au démêlage et offre une sensation de douceur après le rinçage."
+        ],
+        "audience": "Cheveux secs, bouclés ou frisés · longueurs et pointes"
+    },
+    "Baby Rose": {
+        "ingredients": [
+            "Beurre de karité",
+            "Huile de rose musquée",
+            "Extrait floral",
+            "Vitamine E",
+            "Parfum aux notes florales",
+            "Colorant cosmétique"
+        ],
+        "benefits": [
+            "Hydrate le corps et laisse la peau délicatement satinée.",
+            "Un parfum tendre, aux accents floraux et légèrement gourmands."
+        ],
+        "audience": "Peaux normales à sèches · Corps"
+    },
+    "Bubble Gum": {
+        "ingredients": [
+            "Beurre de karité",
+            "Huile de coco",
+            "Huile d’amande douce",
+            "Vitamine E",
+            "Parfum aux notes sucrées",
+            "Colorant cosmétique"
+        ],
+        "benefits": [
+            "Apporte une sensation de confort et de souplesse.",
+            "Enveloppe la peau d’une signature sucrée, joyeuse et délicate."
+        ],
+        "audience": "Peaux normales à sèches · Corps"
+    },
+    "Lotion Câlin d’Orange": {
+        "ingredients": [
+            "Huile d’olive",
+            "Beurre de karité",
+            "Vitamine E",
+            "Parfum aux notes de fleur d’oranger",
+            "Colorant cosmétique"
+        ],
+        "benefits": [
+            "Aide à préserver une peau douce après la douche.",
+            "Offre un parfum floral solaire, lumineux et délicat."
+        ],
+        "audience": "Peaux normales à sèches · Corps"
+    },
+    "El Mango": {
+        "ingredients": [
+            "Extrait de mangue",
+            "Huile de jojoba",
+            "Huile de carotte",
+            "Beurre de karité",
+            "Vitamine E"
+        ],
+        "benefits": [
+            "Nourrit et assouplit la peau au quotidien.",
+            "Un fini velouté dans un rituel inspiré des tropiques."
+        ],
+        "audience": "Peaux normales à sèches · Corps"
+    },
+    "Rose & Vanille Butter": {
+        "ingredients": [
+            "Beurre de karité",
+            "Huile de coco",
+            "Huile d’olive",
+            "Vitamine E",
+            "Parfum rose et vanille"
+        ],
+        "benefits": [
+            "Nourrit les zones sèches avec une texture fouettée fondante.",
+            "Un parfum floral et gourmand, comme une petite attention pour soi."
+        ],
+        "audience": "Peaux normales à sèches · Corps"
+    },
+    "Bubble Gum Butter": {
+        "ingredients": [
+            "Beurre de karité",
+            "Huile de coco",
+            "Huile d’olive",
+            "Vitamine E",
+            "Parfum Bubble Gum"
+        ],
+        "benefits": [
+            "Une chantilly de karité généreuse, pour adoucir les zones sèches.",
+            "Un plaisir sucré qui accompagne le rituel du corps."
+        ],
+        "audience": "Peaux normales à sèches · Corps"
+    },
+    "Calin d’Orange Butter": {
+        "ingredients": [
+            "Beurre de karité",
+            "Huile de coco",
+            "Huile d’olive",
+            "Vitamine E",
+            "Parfum aux notes d’orange"
+        ],
+        "benefits": [
+            "Apporte du confort aux zones sujettes aux tiraillements.",
+            "Dépose une touche parfumée lumineuse et ensoleillée."
+        ],
+        "audience": "Peaux normales à sèches · Corps"
+    },
+    "El Mango Butter": {
+        "ingredients": [
+            "Beurre de karité",
+            "Huile de coco",
+            "Huile d’olive",
+            "Vitamine E",
+            "Parfum aux notes de mangue"
+        ],
+        "benefits": [
+            "Nourrit les zones sèches dans une texture aérienne et fondante.",
+            "Une parenthèse tropicale au charme délicieusement gourmand."
+        ],
+        "audience": "Peaux normales à sèches · Corps"
+    },
+    "Eclat Naturel Coco Butter": {
+        "ingredients": [
+            "Beurre de karité",
+            "Huile de coco",
+            "Huile d’olive",
+            "Vitamine E",
+            "Parfum aux notes de coco"
+        ],
+        "benefits": [
+            "Assouplit les zones sèches grâce à sa texture riche et fouettée.",
+            "Un rituel coco authentique, tendre et réconfortant."
+        ],
+        "audience": "Peaux normales à sèches · Corps"
+    },
+    "Délice de Mangue": {
+        "ingredients": [
+            "Sucre fin",
+            "Huile de coco",
+            "Huile de carotte",
+            "Glycérine",
+            "Parfum aux notes de mangue",
+            "Colorant cosmétique"
+        ],
+        "benefits": [
+            "Les grains de sucre exfolient la surface de la peau lors d’un massage délicat.",
+            "Les huiles apportent un toucher doux et confortable après le rinçage."
+        ],
+        "audience": "Peaux normales, non irritées · Corps uniquement"
+    },
+    "Cafféchino": {
+        "ingredients": [
+            "Sucre fin",
+            "Café fraîchement moulu",
+            "Huile de carotte",
+            "Huile d’avocat",
+            "Vitamine E",
+            "Parfum aux notes de café"
+        ],
+        "benefits": [
+            "Une exfoliation gourmande au sucre et au café.",
+            "Laisse la peau du corps lisse au toucher après un rinçage soigneux."
+        ],
+        "audience": "Peaux normales, non sensibles · Corps uniquement"
+    },
+    "Cheesecake Fondant": {
+        "ingredients": [
+            "Sucre fin",
+            "Huile de coco",
+            "Huile de rose musquée",
+            "Vitamine E",
+            "Parfum aux notes de cheesecake"
+        ],
+        "benefits": [
+            "Exfolie en douceur lorsque les grains sont massés sans pression.",
+            "Dépose un toucher soyeux et une délicate note pâtissière."
+        ],
+        "audience": "Peaux normales, non irritées · Corps uniquement"
+    },
+    "The Revolution of She": {
+        "ingredients": [
+            "Huile de coco",
+            "Huile d’amande douce",
+            "Beurre de karité",
+            "Vitamine E"
+        ],
+        "benefits": [
+            "Un rituel huileux qui apporte confort et souplesse.",
+            "Un fini satiné, à doser en petites quantités selon la peau."
+        ],
+        "audience": "Profil de peau à confirmer après vérification de la formule"
+    },
+    "Sérum Anti-Pellicules": {
+        "ingredients": [
+            "Huile de jojoba",
+            "Huile d’olive",
+            "Huile de coco",
+            "Beurre de karité",
+            "Protéine de riz"
+        ],
+        "benefits": [
+            "Une texture riche en huiles végétales pour le soin des racines.",
+            "Accompagne le confort du cuir chevelu ; l’effet antipelliculaire reste à valider."
+        ],
+        "audience": "Cuir chevelu · efficacité et tolérance à confirmer"
+    },
+    "Sérum Royal Ivoirien": {
+        "ingredients": [
+            "Huile de coco",
+            "Huile d’olive",
+            "Beurre de karité",
+            "Vitamine E"
+        ],
+        "benefits": [
+            "Apporte de la souplesse aux longueurs en manque de confort.",
+            "Laisse les cheveux plus faciles à discipliner et délicatement brillants."
+        ],
+        "audience": "Longueurs sèches, bouclées ou frisées"
+    }
 };
 
     const categoryNames = {
@@ -667,19 +672,18 @@
           const fit = document.createElement("div");
           fit.className = "detail-fit";
           const fitHeading = document.createElement("strong");
-          fitHeading.textContent = card.dataset.category === "serums-cheveux" || card.dataset.category === "masques"
-            ? "Pour quels cheveux ?" : card.dataset.category === "scrubs" ? "Pour quel usage ?" : "Pour quel type de peau ?";
+          fitHeading.textContent = details.audienceLabel || (
+            card.dataset.category === "serums-cheveux" || card.dataset.category === "masques"
+              ? "Pour quels cheveux ?"
+              : card.dataset.category === "scrubs"
+                ? "Pour quel usage ?"
+                : "Pour quel type de peau ?"
+          );
           const fitText = document.createElement("span");
           fitText.textContent = details.audience;
           fit.append(fitHeading, fitText);
           section.append(fit);
         }
-        // Note de prudence : les catégories de peau suggérées ne prouvent
-        // pas la tolérance ou la sécurité de la formulation finie.
-        const note = document.createElement("p");
-        note.className = "detail-footnote";
-        note.textContent = "Ingrédients phares : sélection non exhaustive. Composition complète et précautions : voir l’étiquette du produit.";
-        section.append(note);
         addButton.disabled = detailStockLimit <= quantityInCart();
         if (addButton.disabled) message.textContent = "Quantité maximale atteinte pour ce produit.";
         updateQuantityButtons();

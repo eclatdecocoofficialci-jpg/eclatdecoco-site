@@ -478,14 +478,17 @@
         </div>
 
         <div class="out-stock" id="out-Rose & Vanille" style="display:none;">Rupture de stock</div>
-
-        <div class="qty-box">
-          <button id="minus-Rose & Vanille" onclick="changeQty('Rose & Vanille',3000,-1)">−</button>
-          <span id="qty-Rose & Vanille">0</span>
-          <button id="plus-Rose & Vanille" onclick="changeQty('Rose & Vanille',3000,1)">+</button>
-        </div>
-      </div>
+<div class="product-actions">
+  <button
+    type="button"
+    class="add-cart-btn"
+    style="grid-column: 1 / -1;"
+    onclick="addProductFromCard(this, 'Rose & Vanille', 3000)">
+    Ajouter au panier
+  </button>
     </div>
+    </div>
+   </div>   
 
     <div class="product-card product" data-category="savons" data-name="Douceur de Coco">
       <img src="douceurdecoco.jpg" alt="Savon Douceur de Coco">

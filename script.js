@@ -225,7 +225,28 @@ function renderCart(){
   totalEl.innerText = "Total : " + total.toLocaleString() + " FCFA";
   updateCartCount();
 }
+/* AJOUT AU PANIER DEPUIS LES CARTES */
 
+function addProductFromCard(button, name, price){
+
+  const before = cart.find(item => item.name === name)?.quantity || 0;
+
+  // Utiliser le panier actuel
+  changeQty(name, price, 1);
+
+  const after = cart.find(item => item.name === name)?.quantity || 0;
+
+  // Afficher le succès uniquement si l'ajout a fonctionné
+  if(after > before){
+
+    button.textContent = "Ajouté au panier ✓";
+
+    setTimeout(function(){
+      button.textContent = "Ajouter au panier";
+    }, 1500);
+
+  }
+}
 function confirmOrder(){
 
   const nameInput = document.getElementById("name");
@@ -379,19 +400,3 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 
 
-document.addEventListener("DOMContentLoaded", function(){
-
-  renderCart();
-
-  filterProducts(
-    "savons",
-    document.querySelector(".menu-list button.active")
-  );
-
-  const confirmOrderBtn = document.getElementById("confirmOrderBtn");
-
-  if(confirmOrderBtn){
-    confirmOrderBtn.addEventListener("click", confirmOrder);
-  }
-
-});

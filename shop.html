@@ -359,21 +359,23 @@
       Rupture de stock
     </div>
 
-    <div class="qty-box">
-      <button
-        id="minus-Bissap Rosé"
-        onclick="changeQty('Bissap Rosé',3500,-1)">
-        −
-      </button>
+ <div class="product-actions">
 
-      <span id="qty-Bissap Rosé">0</span>
+  <button
+    type="button"
+    class="add-cart-btn"
+    onclick="addProductFromCard(this, 'Bissap Rosé', 3500)">
+    Ajouter au panier
+  </button>
 
-      <button
-        id="plus-Bissap Rosé"
-        onclick="changeQty('Bissap Rosé',3500,1)">
-        +
-      </button>
-    </div>
+  <button
+    type="button"
+    class="details-btn"
+    disabled>
+    Voir les détails
+  </button>
+
+</div>
 
   </div>
 </div>

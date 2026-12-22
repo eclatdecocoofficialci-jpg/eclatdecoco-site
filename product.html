@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Rose & Vanille | Éclat de Coco</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #fffdfb;
+      color: #49392c;
+      font-family: 'Questrial', sans-serif;
+    }
+
+    .detail-header {
+      background: #ffffff;
+      border-bottom: 1px solid #eee4da;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .detail-logo {
+      color: #80613f;
+      font-size: 19px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .detail-back {
+      color: #80613f;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .detail-wrapper {
+      max-width: 1150px;
+      margin: 45px auto;
+      padding: 0 20px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: start;
+    }
+
+    .detail-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      background: #f7f1ec;
+      border-radius: 15px;
+      display: block;
+    }
+
+    .detail-category {
+      color: #a18260;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .detail-title {
+      font-size: 35px;
+      font-weight: normal;
+      line-height: 1.2;
+      margin: 15px 0;
+    }
+
+    .detail-price {
+      font-size: 23px;
+      color: #9b7448;
+      margin: 18px 0;
+    }
+
+    .detail-description {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #6a594c;
+      margin-bottom: 28px;
+    }
+
+    .detail-quantity {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      border: 1px solid #ddcbbb;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .quantity-controls button {
+      border: none;
+      background: #fffaf6;
+      padding: 13px 17px;
+      font-size: 19px;
+      cursor: pointer;
+      color: #634a32;
+    }
+
+    .quantity-controls span {
+      min-width: 35px;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .detail-add {
+      width: 100%;
+      padding: 17px;
+      background: #9b7448;
+      border: none;
+      border-radius: 9px;
+      color: white;
+      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .detail-add:hover {
+      background: #805e37;
+    }
+
+    .detail-note {
+      margin-top: 20px;
+      padding: 18px;
+      background: #f8f2ec;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .detail-section {
+      max-width: 1150px;
+      margin: 45px auto 70px;
+      padding: 0 20px;
+    }
+
+    .detail-section h2 {
+      font-size: 23px;
+      font-weight: normal;
+      color: #80613f;
+    }
+
+    .detail-section p {
+      line-height: 1.8;
+      color: #6a594c;
+    }
+
+    .detail-message {
+      font-size: 13px;
+      color: #80613f;
+      margin-top: 14px;
+      min-height: 20px;
+    }
+
+    .detail-footer {
+      text-align: center;
+      padding: 30px 15px;
+      background: #f7f1ec;
+      color: #8e7459;
+      font-size: 12px;
+    }
+
+    @media (max-width: 768px) {
+      .detail-header {
+        padding: 18px 5%;
+      }
+
+      .detail-logo {
+        font-size: 15px;
+      }
+
+      .detail-wrapper {
+        margin: 20px auto;
+        padding: 0 15px;
+      }
+
+      .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .detail-photo {
+        border-radius: 10px;
+      }
+
+      .detail-title {
+        font-size: 27px;
+      }
+
+      .detail-price {
+        font-size: 21px;
+      }
+
+      .detail-description {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="detail-header">
+    <a href="shop.html" class="detail-logo">
+      Éclat de Coco
+    </a>
+
+    <a href="shop.html" class="detail-back">
+      ← Retour à la boutique
+    </a>
+  </header>
+
+  <main class="detail-wrapper">
+
+    <div class="detail-grid">
+
+      <div>
+        <img
+          src="rose-vanille.jpg"
+          alt="Savon artisanal Rose & Vanille"
+          class="detail-photo">
+      </div>
+
+      <div>
+
+        <p class="detail-category">
+          Savons artisanaux
+        </p>
+
+        <h1 class="detail-title">
+          Rose & Vanille
+        </h1>
+
+        <p class="detail-price">
+          3 000 FCFA
+        </p>
+
+        <p class="detail-description">
+          La délicatesse de la rose rencontre la
+          tendresse de la vanille. Un accord floral
+          et gourmand, tout en douceur.
+        </p>
+
+        <div class="detail-quantity">
+
+          <span>Quantité</span>
+
+          <div class="quantity-controls">
+            <button
+              type="button"
+              onclick="changeDetailQty(-1)">−</button>
+
+            <span id="detailQty">1</span>
+
+            <button
+              type="button"
+              onclick="changeDetailQty(1)">+</button>
+          </div>
+
+        </div>
+
+        <button
+          type="button"
+          class="detail-add"
+          onclick="addDetailToCart()">
+          Ajouter au panier
+        </button>
+
+        <p
+          id="detailMessage"
+          class="detail-message"
+          role="status"
+          aria-live="polite">
+        </p>
+
+        <div class="detail-note">
+          Paiement à la livraison.
+          <br>
+          Livraison à partir de 2 000 FCFA,
+          selon la commune.
+          <br>
+          Disponibilité à confirmer lors de la commande.
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <section class="detail-section">
+    <h2>Le rituel Rose & Vanille</h2>
+
+    <p>
+      Un savon artisanal aux notes florales et
+      gourmandes, imaginé pour transformer
+      un geste du quotidien en un doux moment
+      de plaisir.
+    </p>
+
+    <h2>Conseils d'utilisation</h2>
+
+    <p>
+      Faire mousser sur la peau humide,
+      puis rincer soigneusement à l'eau.
+      Éviter le contact avec les yeux.
+    </p>
+  </section>
+
+  <footer class="detail-footer">
+    © Éclat de Coco Official
+    <br>
+    Fabriqué en Côte d'Ivoire
+  </footer>
+
+  <script>
+    const detailName = "Rose & Vanille";
+    const detailPrice = 3000;
+
+    // Même plafond provisoire que le script de la boutique.
+    // Ce nombre ne représente pas un stock réel vérifié.
+    const detailStockLimit = 100;
+
+    let detailQuantity = 1;
+
+    function readDetailCart() {
+      try {
+        const stored = JSON.parse(
+          localStorage.getItem("cart") || "[]"
+        );
+
+        return Array.isArray(stored) ? stored : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function changeDetailQty(change) {
+      const newQty = detailQuantity + change;
+
+      if(newQty < 1 || newQty > detailStockLimit) {
+        return;
+      }
+
+      detailQuantity = newQty;
+
+      document.getElementById("detailQty").textContent =
+        detailQuantity;
+    }
+
+    function addDetailToCart() {
+      const message =
+        document.getElementById("detailMessage");
+
+      const cart = readDetailCart();
+
+      const existing = cart.find(
+        item => item.name === detailName
+      );
+
+      const currentQty = existing
+        ? existing.quantity
+        : 0;
+
+      if(currentQty + detailQuantity > detailStockLimit) {
+        message.textContent =
+          "La quantité maximale autorisée est atteinte.";
+        return;
+      }
+
+      if(existing) {
+        existing.quantity += detailQuantity;
+      } else {
+        cart.push({
+          name: detailName,
+          price: detailPrice,
+          quantity: detailQuantity
+        });
+      }
+
+      try {
+        localStorage.setItem(
+          "cart",
+          JSON.stringify(cart)
+        );
+
+        message.textContent =
+          "Ajouté au panier ✓ Retrouvez votre sélection dans la boutique.";
+
+        detailQuantity = 1;
+
+        document.getElementById("detailQty").textContent =
+          "1";
+
+      } catch(error) {
+        message.textContent =
+          "Impossible d'enregistrer le panier pour le moment.";
+      }
+    }
+  </script>
+
+</body>
+</html>

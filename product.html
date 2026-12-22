@@ -334,91 +334,252 @@
     Fabriqué en Côte d'Ivoire
   </footer>
 
-  <script>
-    const detailName = "Rose & Vanille";
-    const detailPrice = 3000;
 
-    // Même plafond provisoire que le script de la boutique.
-    // Ce nombre ne représente pas un stock réel vérifié.
-    const detailStockLimit = 100;
+<script>
+let detailName = "";
+let detailPrice = 0;
+let detailQuantity = 1;
 
-    let detailQuantity = 1;
+// Limite provisoire basée sur les données du catalogue.
+// Elle ne représente pas un stock réel synchronisé.
+let detailStockLimit = 100;
 
-    function readDetailCart() {
-      try {
-        const stored = JSON.parse(
-          localStorage.getItem("cart") || "[]"
-        );
+function readDetailCart() {
+  try {
+    const stored = JSON.parse(
+      localStorage.getItem("cart") || "[]"
+    );
+    return Array.isArray(stored) ? stored : [];
+  } catch (error) {
+    return [];
+  }
+}
 
-        return Array.isArray(stored) ? stored : [];
-      } catch (error) {
-        return [];
+function changeDetailQty(change) {
+  if (!detailName) return;
+
+  const cart = readDetailCart();
+  const existing = cart.find(
+    item => item.name === detailName
+  );
+
+  const alreadyInCart = existing
+    ? existing.quantity
+    : 0;
+
+  const newQty = detailQuantity + change;
+
+  if (
+    newQty < 1 ||
+    alreadyInCart + newQty > detailStockLimit
+  ) {
+    return;
+  }
+
+  detailQuantity = newQty;
+
+  document.getElementById("detailQty").textContent =
+    detailQuantity;
+}
+
+function addDetailToCart() {
+  const message = document.getElementById("detailMessage");
+
+  if (!detailName || !detailPrice) {
+    message.textContent = "Produit indisponible.";
+    return;
+  }
+
+  const cart = readDetailCart();
+
+  const existing = cart.find(
+    item => item.name === detailName
+  );
+
+  const currentQty = existing
+    ? existing.quantity
+    : 0;
+
+  if (currentQty + detailQuantity > detailStockLimit) {
+    message.textContent =
+      "La quantité maximale autorisée est atteinte.";
+    return;
+  }
+
+  if (existing) {
+    existing.quantity += detailQuantity;
+  } else {
+    cart.push({
+      name: detailName,
+      price: detailPrice,
+      quantity: detailQuantity
+    });
+  }
+
+  try {
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    message.textContent =
+      "Ajouté au panier ✓ Retrouvez votre sélection dans la boutique.";
+
+    detailQuantity = 1;
+    document.getElementById("detailQty").textContent = "1";
+
+  } catch (error) {
+    message.textContent =
+      "Impossible d'enregistrer le panier.";
+  }
+}
+
+async function loadProductDetails() {
+  const addButton = document.querySelector(".detail-add");
+  const title = document.querySelector(".detail-title");
+  const message = document.getElementById("detailMessage");
+
+  addButton.disabled = true;
+  title.textContent = "Chargement du produit...";
+
+  const selectedName =
+    new URLSearchParams(window.location.search).get("product")
+    || "Rose & Vanille";
+
+  try {
+    // Récupérer les informations déjà présentes dans shop.html
+    const response = await fetch("shop.html", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Catalogue inaccessible");
+    }
+
+    const html = await response.text();
+
+    const catalog = new DOMParser().parseFromString(
+      html,
+      "text/html"
+    );
+
+    const cards = Array.from(
+      catalog.querySelectorAll(
+        ".product-card.product[data-name]"
+      )
+    );
+
+    const card = cards.find(
+      item => item.dataset.name === selectedName
+    );
+
+    if (!card) {
+      throw new Error("Produit introuvable");
+    }
+
+    const displayName =
+      card.querySelector("h3")?.textContent.trim()
+      || selectedName;
+
+    const description =
+      card.querySelector(".description")?.textContent.trim()
+      || "";
+
+    const image = card.querySelector("img");
+
+    const priceText =
+      card.querySelector(".price")?.textContent || "";
+
+    const price = Number(
+      priceText.replace(/\D/g, "")
+    );
+
+    if (!image || !price) {
+      throw new Error("Informations manquantes");
+    }
+
+    detailName = selectedName;
+    detailPrice = price;
+
+    const declaredStock = Number(card.dataset.stock);
+
+    detailStockLimit =
+      Number.isInteger(declaredStock) && declaredStock > 0
+        ? declaredStock
+        : 100;
+
+    const categories = {
+      "savons": "Savons artisanaux",
+      "lotions": "Lotions naturelles",
+      "beurres": "Beurres corporels",
+      "scrubs": "Gommages corporels",
+      "masques": "Masques cheveux",
+      "serums-cheveux": "Sérums cheveux",
+      "serums-visage": "Sérums visage",
+      "creme": "Crème hydratante"
+    };
+
+    const category = card.dataset.category;
+
+    document.querySelector(".detail-category").textContent =
+      categories[category] || "Éclat de Coco";
+
+    title.textContent = displayName;
+
+    const detailImage = document.querySelector(".detail-photo");
+    detailImage.src = image.getAttribute("src");
+    detailImage.alt = image.alt || displayName;
+
+    const format =
+      card.querySelector(".format")?.textContent.trim()
+      || "";
+
+    document.querySelector(".detail-price").textContent =
+      price.toLocaleString("fr-FR") +
+      " FCFA" +
+      (format ? " · " + format : "");
+
+    document.querySelector(".detail-description").textContent =
+      description;
+
+    document.title = displayName + " | Éclat de Coco";
+
+    // Adapter le texte situé sous la fiche
+    const section = document.querySelector(".detail-section");
+
+    if (section) {
+      const headings = section.querySelectorAll("h2");
+      const paragraphs = section.querySelectorAll("p");
+
+      if (headings[0]) {
+        headings[0].textContent = "À propos de " + displayName;
+      }
+
+      if (paragraphs[0]) {
+        paragraphs[0].textContent = description;
+      }
+
+      // Ne pas afficher des instructions pour savon
+      // sur une lotion, un sérum ou un autre soin.
+      if (category !== "savons") {
+        if (headings[1]) headings[1].remove();
+        if (paragraphs[1]) paragraphs[1].remove();
       }
     }
 
-    function changeDetailQty(change) {
-      const newQty = detailQuantity + change;
+    addButton.disabled = false;
 
-      if(newQty < 1 || newQty > detailStockLimit) {
-        return;
-      }
+  } catch (error) {
+    title.textContent = "Produit indisponible";
 
-      detailQuantity = newQty;
+    document.querySelector(".detail-description").textContent =
+      "Impossible de charger cette fiche. Veuillez retourner à la boutique.";
 
-      document.getElementById("detailQty").textContent =
-        detailQuantity;
-    }
+    message.textContent =
+      "Les informations du produit n'ont pas pu être chargées.";
 
-    function addDetailToCart() {
-      const message =
-        document.getElementById("detailMessage");
+    console.error("Erreur fiche produit :", error);
+  }
+}
 
-      const cart = readDetailCart();
-
-      const existing = cart.find(
-        item => item.name === detailName
-      );
-
-      const currentQty = existing
-        ? existing.quantity
-        : 0;
-
-      if(currentQty + detailQuantity > detailStockLimit) {
-        message.textContent =
-          "La quantité maximale autorisée est atteinte.";
-        return;
-      }
-
-      if(existing) {
-        existing.quantity += detailQuantity;
-      } else {
-        cart.push({
-          name: detailName,
-          price: detailPrice,
-          quantity: detailQuantity
-        });
-      }
-
-      try {
-        localStorage.setItem(
-          "cart",
-          JSON.stringify(cart)
-        );
-
-        message.textContent =
-          "Ajouté au panier ✓ Retrouvez votre sélection dans la boutique.";
-
-        detailQuantity = 1;
-
-        document.getElementById("detailQty").textContent =
-          "1";
-
-      } catch(error) {
-        message.textContent =
-          "Impossible d'enregistrer le panier pour le moment.";
-      }
-    }
-  </script>
-
+loadProductDetails();
+</script>
 </body>
 </html>

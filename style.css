@@ -1239,3 +1239,60 @@ footer{
 .best-sellers {
   display: none !important;
 }
+/* ===================================
+   ÉCLAT DE COCO
+   BOUTONS CARTES PRODUITS
+=================================== */
+
+.product-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.product-actions button,
+.product-actions a {
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 8px;
+  border-radius: 9px;
+  font-family: 'Questrial', sans-serif;
+  font-size: 0.78rem;
+  text-align: center;
+  line-height: 1.35;
+  text-decoration: none;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-cart-btn {
+  background: #9b7448;
+  color: #ffffff;
+  border: 1px solid #9b7448;
+}
+
+.add-cart-btn:hover {
+  background: #805d37;
+}
+
+.details-btn {
+  background: #fffaf6;
+  color: #5a3a25;
+  border: 1px solid #d8c5b3;
+}
+
+.details-btn:hover {
+  background: #f1e7dd;
+}
+
+/* Très petits téléphones */
+@media (max-width: 360px) {
+  .product-actions {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,511 +1,510 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <!-- Mesure Google Analytics, identique à la boutique -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XX6G10FC8R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XX6G10FC8R');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Rose & Vanille | Éclat de Coco</title>
-
+  <meta name="theme-color" content="#fffdfb">
+  <title>Fiche produit | Éclat de Coco</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Questrial&display=swap" rel="stylesheet">
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: #fffdfb;
-      color: #49392c;
-      font-family: 'Questrial', sans-serif;
-    }
-
-    .detail-header {
-      background: #ffffff;
-      border-bottom: 1px solid #eee4da;
-      padding: 20px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .detail-logo {
-      color: #80613f;
-      font-size: 19px;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .detail-back {
-      color: #80613f;
-      font-size: 13px;
-      text-decoration: none;
-    }
-
-    .detail-wrapper {
-      max-width: 1150px;
-      margin: 45px auto;
-      padding: 0 20px;
-    }
-
-    .detail-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 50px;
-      align-items: start;
-    }
-
-    .detail-photo {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: contain;
-      background: #f7f1ec;
-      border-radius: 15px;
-      display: block;
-    }
-
-    .detail-category {
-      color: #a18260;
-      font-size: 12px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .detail-title {
-      font-size: 35px;
-      font-weight: normal;
-      line-height: 1.2;
-      margin: 15px 0;
-    }
-
-    .detail-price {
-      font-size: 23px;
-      color: #9b7448;
-      margin: 18px 0;
-    }
-
-    .detail-description {
-      font-size: 16px;
-      line-height: 1.8;
-      color: #6a594c;
-      margin-bottom: 28px;
-    }
-
-    .detail-quantity {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      margin: 20px 0;
-    }
-
-    .quantity-controls {
-      display: flex;
-      align-items: center;
-      border: 1px solid #ddcbbb;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .quantity-controls button {
-      border: none;
-      background: #fffaf6;
-      padding: 13px 17px;
-      font-size: 19px;
-      cursor: pointer;
-      color: #634a32;
-    }
-
-    .quantity-controls span {
-      min-width: 35px;
-      text-align: center;
-      font-size: 16px;
-    }
-
-    .detail-add {
-      width: 100%;
-      padding: 17px;
-      background: #9b7448;
-      border: none;
-      border-radius: 9px;
-      color: white;
-      font-family: inherit;
-      font-size: 15px;
-      cursor: pointer;
-    }
-
-    .detail-add:hover {
-      background: #805e37;
-    }
-
-    .detail-note {
-      margin-top: 20px;
-      padding: 18px;
-      background: #f8f2ec;
-      border-radius: 10px;
-      font-size: 13px;
-      line-height: 1.8;
-    }
-
-    .detail-section {
-      max-width: 1150px;
-      margin: 45px auto 70px;
-      padding: 0 20px;
-    }
-
-    .detail-section h2 {
-      font-size: 23px;
-      font-weight: normal;
-      color: #80613f;
-    }
-
-    .detail-section p {
-      line-height: 1.8;
-      color: #6a594c;
-    }
-
-    .detail-message {
-      font-size: 13px;
-      color: #80613f;
-      margin-top: 14px;
-      min-height: 20px;
-    }
-
-    .detail-footer {
-      text-align: center;
-      padding: 30px 15px;
-      background: #f7f1ec;
-      color: #8e7459;
-      font-size: 12px;
-    }
-
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fffdfb; color: #49392c; font-family: 'Questrial', sans-serif; }
+    .detail-header { background: #fff; border-bottom: 1px solid #eee4da; padding: 20px 6%; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .detail-logo { color: #80613f; font-size: 19px; font-weight: bold; text-decoration: none; }
+    .detail-back { color: #80613f; font-size: 13px; text-decoration: none; }
+    .detail-wrapper { max-width: 1150px; margin: 45px auto; padding: 0 20px; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+    .detail-photo { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; background: #f7f1ec; border-radius: 15px; display: block; }
+    .detail-category { color: #a18260; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+    .detail-title { font-size: 35px; font-weight: normal; line-height: 1.2; margin: 15px 0; }
+    .detail-price { font-size: 23px; color: #9b7448; margin: 18px 0; }
+    .detail-description { font-size: 16px; line-height: 1.8; color: #6a594c; margin-bottom: 28px; }
+    .detail-quantity { display: flex; align-items: center; gap: 20px; margin: 20px 0; }
+    .quantity-controls { display: flex; align-items: center; border: 1px solid #ddcbbb; border-radius: 8px; overflow: hidden; }
+    .quantity-controls button { border: none; background: #fffaf6; padding: 13px 17px; font-size: 19px; cursor: pointer; color: #634a32; }
+    .quantity-controls button:disabled { opacity: .4; cursor: not-allowed; }
+    .quantity-controls span { min-width: 35px; text-align: center; font-size: 16px; }
+    .detail-add { width: 100%; padding: 17px; background: #9b7448; border: none; border-radius: 9px; color: #fff; font-family: inherit; font-size: 15px; cursor: pointer; }
+    .detail-add:hover { background: #805e37; }
+    .detail-add:disabled { opacity: .55; cursor: not-allowed; }
+    .detail-note { margin-top: 20px; padding: 18px; background: #f8f2ec; border-radius: 10px; font-size: 13px; line-height: 1.8; }
+    .detail-message { font-size: 13px; color: #80613f; margin-top: 14px; min-height: 20px; line-height: 1.5; }
+    .detail-section { max-width: 1150px; margin: 25px auto 70px; padding: 0 20px; }
+    .detail-section details { border-bottom: 1px solid #e7dacf; padding: 5px 0; }
+    .detail-section details:first-child { border-top: 1px solid #e7dacf; }
+    .detail-section summary { list-style: none; padding: 20px 6px; cursor: pointer; color: #76583e; font-size: 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .detail-section summary::-webkit-details-marker { display: none; }
+    .detail-section summary::after { content: '+'; font-size: 24px; line-height: 1; color: #9b7448; }
+    .detail-section details[open] summary::after { content: '−'; }
+    .detail-section p { line-height: 1.85; color: #6a594c; margin: 3px 6px 20px; font-size: 15px; }
+    .detail-section ul { margin: 2px 6px 20px; padding-left: 22px; color: #6a594c; line-height: 1.85; font-size: 15px; }
+    .detail-section li { padding: 4px 0; }
+    .detail-fit { margin-top: 22px; padding: 14px 18px; background: #f9f4ee; border-radius: 10px; color: #735a44; font-size: 14px; line-height: 1.65; }
+    .detail-fit strong { display: block; margin-bottom: 3px; color: #62472d; font-weight: normal; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+    .detail-footnote { margin: 14px 6px 0; color: #8f8071; font-size: 12px; line-height: 1.6; }
+    .detail-footer { text-align: center; padding: 30px 15px; background: #f7f1ec; color: #8e7459; font-size: 12px; line-height: 1.8; }
     @media (max-width: 768px) {
-      .detail-header {
-        padding: 18px 5%;
-      }
-
-      .detail-logo {
-        font-size: 15px;
-      }
-
-      .detail-wrapper {
-        margin: 20px auto;
-        padding: 0 15px;
-      }
-
-      .detail-grid {
-        grid-template-columns: 1fr;
-        gap: 25px;
-      }
-
-      .detail-photo {
-        border-radius: 10px;
-      }
-
-      .detail-title {
-        font-size: 27px;
-      }
-
-      .detail-price {
-        font-size: 21px;
-      }
-
-      .detail-description {
-        font-size: 14px;
-      }
+      .detail-header { padding: 18px 5%; }
+      .detail-logo { font-size: 15px; }
+      .detail-wrapper { margin: 20px auto; padding: 0 15px; }
+      .detail-grid { grid-template-columns: 1fr; gap: 25px; }
+      .detail-photo { border-radius: 10px; }
+      .detail-title { font-size: 27px; }
+      .detail-price { font-size: 21px; }
+      .detail-description { font-size: 14px; }
+      .detail-section { padding: 0 15px; margin-top: 20px; }
+      .detail-section summary { font-size: 15px; }
+      .detail-section p, .detail-section ul { font-size: 14px; }
     }
   </style>
 </head>
-
 <body>
-
   <header class="detail-header">
-    <a href="shop.html" class="detail-logo">
-      Éclat de Coco
-    </a>
-
-    <a href="shop.html" class="detail-back">
-      ← Retour à la boutique
-    </a>
+    <a href="shop.html" class="detail-logo">Éclat de Coco</a>
+    <a href="shop.html" class="detail-back">← Retour à la boutique</a>
   </header>
 
   <main class="detail-wrapper">
-
     <div class="detail-grid">
-
+      <div><img src="rose-vanille.jpg" alt="Produit Éclat de Coco" class="detail-photo" id="productPhoto"></div>
       <div>
-        <img
-          src="rose-vanille.jpg"
-          alt="Savon artisanal Rose & Vanille"
-          class="detail-photo">
-      </div>
-
-      <div>
-
-        <p class="detail-category">
-          Savons artisanaux
-        </p>
-
-        <h1 class="detail-title">
-          Rose & Vanille
-        </h1>
-
-        <p class="detail-price">
-          3 000 FCFA
-        </p>
-
-        <p class="detail-description">
-          La délicatesse de la rose rencontre la
-          tendresse de la vanille. Un accord floral
-          et gourmand, tout en douceur.
-        </p>
-
+        <p class="detail-category" id="productCategory">Éclat de Coco</p>
+        <h1 class="detail-title" id="productTitle">Chargement du produit…</h1>
+        <p class="detail-price" id="productPrice"></p>
+        <p class="detail-description" id="productDescription"></p>
         <div class="detail-quantity">
-
           <span>Quantité</span>
-
           <div class="quantity-controls">
-            <button
-              type="button"
-              onclick="changeDetailQty(-1)">−</button>
-
+            <button type="button" id="minusDetail" aria-label="Réduire la quantité">−</button>
             <span id="detailQty">1</span>
-
-            <button
-              type="button"
-              onclick="changeDetailQty(1)">+</button>
+            <button type="button" id="plusDetail" aria-label="Augmenter la quantité">+</button>
           </div>
-
         </div>
-
-        <button
-          type="button"
-          class="detail-add"
-          onclick="addDetailToCart()">
-          Ajouter au panier
-        </button>
-
-        <p
-          id="detailMessage"
-          class="detail-message"
-          role="status"
-          aria-live="polite">
-        </p>
-
+        <button type="button" class="detail-add" id="addDetail" disabled>Ajouter au panier</button>
+        <p class="detail-message" id="detailMessage" role="status" aria-live="polite"></p>
         <div class="detail-note">
-          Paiement à la livraison.
-          <br>
-          Livraison à partir de 2 000 FCFA,
-          selon la commune.
-          <br>
+          Paiement à la livraison.<br>
+          Livraison à partir de 2 000 FCFA, selon la commune.<br>
           Disponibilité à confirmer lors de la commande.
         </div>
-
       </div>
     </div>
-
   </main>
 
-  <section class="detail-section">
-    <h2>Le rituel Rose & Vanille</h2>
+  <section class="detail-section" id="detailSection" aria-label="Informations sur le produit"></section>
+  <footer class="detail-footer">© Éclat de Coco Official<br>Fabriqué en Côte d’Ivoire</footer>
 
-    <p>
-      Un savon artisanal aux notes florales et
-      gourmandes, imaginé pour transformer
-      un geste du quotidien en un doux moment
-      de plaisir.
-    </p>
+  <script>
+    "use strict";
 
-    <h2>Conseils d'utilisation</h2>
+    /* Les noms ci-dessous correspondent exactement aux data-name de shop.html.
+       Il s'agit d'ingrédients MIS EN AVANT, et non de la liste INCI complète.
+       Vérifier chaque recette et chaque lot avant publication. */
+    const detailData = {
+      "Pétales de Bissap": {
+            "ingredients": [
+                  "Infusion de bissap séché",
+                  "Huile de coco",
+                  "Huile d’olive",
+                  "Beurre de karité"
+            ],
+            "benefits": [
+                  "Une mousse au charme botanique pour la toilette quotidienne.",
+                  "Laisse une agréable sensation de propreté et de fraîcheur."
+            ],
+            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
+      },
+      "Bissap Rosé": {
+            "ingredients": [
+                  "Beurre de karité",
+                  "Poudre de rose",
+                  "Pépins de bissap",
+                  "Parfum aux notes de rose",
+                  "Colorant cosmétique",
+                  "Vitamine E"
+            ],
+            "benefits": [
+                  "Un rituel floral délicatement parfumé, aux accents de rose.",
+                  "La texture végétale apporte une touche sensorielle au nettoyage du corps."
+            ],
+            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
+      },
+      "Curcuma Doré": {
+            "ingredients": [
+                  "Poudre de curcuma",
+                  "Beurre de karité",
+                  "Huile de coco",
+                  "Huile de ricin",
+                  "Vitamine E"
+            ],
+            "benefits": [
+                  "Une mousse au caractère botanique et à la jolie couleur dorée.",
+                  "Nettoie la peau et transforme la toilette en un rituel chaleureux."
+            ],
+            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
+      },
+      "Velours de Café": {
+            "ingredients": [
+                  "Café fraîchement moulu",
+                  "Beurre de karité",
+                  "Huile de coco",
+                  "Huile de carotte",
+                  "Vitamine E"
+            ],
+            "benefits": [
+                  "Les particules de café offrent un léger effet gommant sur le corps.",
+                  "Une toilette gourmande, inspirée des notes profondes du café."
+            ],
+            "audience": "Peaux normales, non sensibles · corps (léger effet exfoliant)"
+      },
+      "Rose & Vanille": {
+            "ingredients": [
+                  "Beurre de karité",
+                  "Huile de coco",
+                  "Poudre de rose",
+                  "Parfum aux notes de rose et de vanille",
+                  "Colorant cosmétique",
+                  "Vitamine E"
+            ],
+            "benefits": [
+                  "Nettoie la peau au quotidien, sans superflu.",
+                  "Son accord rose-vanille laisse une impression douce et délicieusement gourmande."
+            ],
+            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
+      },
+      "Douceur de Coco": {
+            "ingredients": [
+                  "Huile de coco",
+                  "Beurre de karité",
+                  "Vitamine E",
+                  "Parfum aux notes de noix de coco"
+            ],
+            "benefits": [
+                  "Une mousse généreuse pour une toilette vivifiante.",
+                  "Un parfum coco tendre et réconfortant, à savourer sous la douche."
+            ],
+            "audience": "Peaux normales à grasses · corps (à confirmer selon le surgras)"
+      },
+      "Câlin d’Orange": {
+            "ingredients": [
+                  "Huile de coco",
+                  "Orange séchée",
+                  "Parfum aux notes de fleur d’oranger",
+                  "Colorant cosmétique",
+                  "Vitamine E"
+            ],
+            "benefits": [
+                  "Un souffle floral et ensoleillé pour égayer le quotidien.",
+                  "Nettoie le corps avec une mousse délicatement parfumée."
+            ],
+            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
+      },
+      "Élixir de Ruche": {
+            "ingredients": [
+                  "Miel",
+                  "Beurre de karité",
+                  "Huile d’avocat",
+                  "Huile de coco",
+                  "Vitamine E"
+            ],
+            "benefits": [
+                  "Une création au miel, enveloppante et délicieusement réconfortante.",
+                  "Apporte une touche gourmande à un rituel de toilette artisanal."
+            ],
+            "audience": "Peaux normales à mixtes · corps (contient du miel)"
+      },
+      "Organique Pur Olive": {
+            "ingredients": [
+                  "Huile d’olive",
+                  "Vitamine E",
+                  "Parfum",
+                  "Colorant cosmétique"
+            ],
+            "benefits": [
+                  "Une toilette inspirée de la simplicité de l’huile d’olive.",
+                  "Une signature sobre, pour celles et ceux qui aiment les rituels essentiels."
+            ],
+            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
+      },
+      "Éclat de Laurier": {
+            "ingredients": [
+                  "Infusion de laurier",
+                  "Huile d’olive",
+                  "Beurre de karité",
+                  "Vitamine E"
+            ],
+            "benefits": [
+                  "Une note végétale fraîche pour réveiller la routine du bain.",
+                  "Nettoie le corps et laisse une sensation agréable après le rinçage."
+            ],
+            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
+      },
+      "Éclat de Romarin": {
+            "ingredients": [
+                  "Extrait de romarin",
+                  "Huile de coco",
+                  "Beurre de karité",
+                  "Vitamine E"
+            ],
+            "benefits": [
+                  "Un rituel aromatique au caractère végétal affirmé.",
+                  "Une toilette fraîche, simple et élégante au quotidien."
+            ],
+            "audience": "Peaux normales à mixtes · corps (orientation indicative)"
+      },
+      "Nuage Hydratant": {
+            "ingredients": [
+                  "Beurre de karité",
+                  "Huile de coco",
+                  "Huile d’avocat",
+                  "Vitamine E",
+                  "Parfum délicat"
+            ],
+            "benefits": [
+                  "Hydrate et aide à maintenir le confort de la peau.",
+                  "Laisse un toucher souple, doux et velouté.",
+                  "Prend soin des zones sujettes à la sécheresse."
+            ],
+            "audience": "Peaux normales à sèches · corps ; visage selon tolérance"
+      },
+      "Masque Capillaire Nourrissant": {
+            "ingredients": [
+                  "Huile d’argan",
+                  "Huile d’avocat",
+                  "Huile d’amande douce",
+                  "Huile de coco",
+                  "Vitamine E"
+            ],
+            "benefits": [
+                  "Apporte un toucher plus souple aux longueurs sèches.",
+                  "Aide au démêlage et offre une sensation de douceur après le rinçage."
+            ],
+            "audience": "Cheveux secs, bouclés ou frisés · longueurs et pointes"
+      },
+      "Baby Rose": {
+            "ingredients": [
+                  "Huile de rose musquée",
+                  "Extrait floral",
+                  "Vitamine E",
+                  "Parfum aux notes florales",
+                  "Colorant cosmétique"
+            ],
+            "benefits": [
+                  "Hydrate le corps et laisse la peau délicatement satinée.",
+                  "Un parfum tendre, aux accents floraux et légèrement gourmands."
+            ],
+            "audience": "Peaux normales à sèches · corps"
+      },
+      "Bubble Gum": {
+            "ingredients": [
+                  "Huile de coco",
+                  "Huile d’amande douce",
+                  "Vitamine E",
+                  "Parfum aux notes sucrées",
+                  "Colorant cosmétique"
+            ],
+            "benefits": [
+                  "Apporte une sensation de confort et de souplesse.",
+                  "Enveloppe la peau d’une signature sucrée, joyeuse et délicate."
+            ],
+            "audience": "Peaux normales à sèches · corps"
+      },
+      "Lotion Câlin d’Orange": {
+            "ingredients": [
+                  "Huile d’olive",
+                  "Beurre de karité",
+                  "Vitamine E",
+                  "Parfum aux notes de fleur d’oranger",
+                  "Colorant cosmétique"
+            ],
+            "benefits": [
+                  "Aide à préserver une peau douce après la douche.",
+                  "Offre un parfum floral solaire, lumineux et délicat."
+            ],
+            "audience": "Peaux normales à sèches · corps"
+      },
+      "El Mango": {
+            "ingredients": [
+                  "Extrait de mangue",
+                  "Huile de jojoba",
+                  "Huile de carotte",
+                  "Beurre de karité",
+                  "Vitamine E"
+            ],
+            "benefits": [
+                  "Nourrit et assouplit la peau au quotidien.",
+                  "Un fini velouté dans un rituel inspiré des tropiques."
+            ],
+            "audience": "Peaux normales à sèches · corps"
+      },
+      "Rose & Vanille Butter": {
+            "ingredients": [
+                  "Beurre de karité",
+                  "Huile de coco",
+                  "Huile d’olive",
+                  "Vitamine E",
+                  "Parfum rose et vanille"
+            ],
+            "benefits": [
+                  "Nourrit les zones sèches avec une texture fouettée fondante.",
+                  "Un parfum floral et gourmand, comme une petite attention pour soi."
+            ],
+            "audience": "Peaux normales à sèches · corps"
+      },
+      "Bubble Gum Butter": {
+            "ingredients": [
+                  "Beurre de karité",
+                  "Huile de coco",
+                  "Huile d’olive",
+                  "Vitamine E",
+                  "Parfum Bubble Gum"
+            ],
+            "benefits": [
+                  "Une chantilly de karité généreuse, pour adoucir les zones sèches.",
+                  "Un plaisir sucré qui accompagne le rituel du corps."
+            ],
+            "audience": "Peaux normales à sèches · corps"
+      },
+      "Calin d’Orange Butter": {
+            "ingredients": [
+                  "Beurre de karité",
+                  "Huile de coco",
+                  "Huile d’olive",
+                  "Vitamine E",
+                  "Parfum aux notes d’orange"
+            ],
+            "benefits": [
+                  "Apporte du confort aux zones sujettes aux tiraillements.",
+                  "Dépose une touche parfumée lumineuse et ensoleillée."
+            ],
+            "audience": "Peaux normales à sèches · corps"
+      },
+      "El Mango Butter": {
+            "ingredients": [
+                  "Beurre de karité",
+                  "Huile de coco",
+                  "Huile d’olive",
+                  "Vitamine E",
+                  "Parfum aux notes de mangue"
+            ],
+            "benefits": [
+                  "Nourrit les zones sèches dans une texture aérienne et fondante.",
+                  "Une parenthèse tropicale au charme délicieusement gourmand."
+            ],
+            "audience": "Peaux normales à sèches · corps"
+      },
+      "Eclat Naturel Coco Butter": {
+            "ingredients": [
+                  "Beurre de karité",
+                  "Huile de coco",
+                  "Huile d’olive",
+                  "Vitamine E",
+                  "Parfum aux notes de coco"
+            ],
+            "benefits": [
+                  "Assouplit les zones sèches grâce à sa texture riche et fouettée.",
+                  "Un rituel coco authentique, tendre et réconfortant."
+            ],
+            "audience": "Peaux normales à sèches · corps"
+      },
+      "Délice de Mangue": {
+            "ingredients": [
+                  "Sucre fin",
+                  "Huile de coco",
+                  "Huile de carotte",
+                  "Glycérine",
+                  "Parfum aux notes de mangue",
+                  "Colorant cosmétique"
+            ],
+            "benefits": [
+                  "Les grains de sucre exfolient la surface de la peau lors d’un massage délicat.",
+                  "Les huiles apportent un toucher doux et confortable après le rinçage."
+            ],
+            "audience": "Peaux normales, non irritées · corps uniquement"
+      },
+      "Cafféchino": {
+            "ingredients": [
+                  "Sucre fin",
+                  "Café fraîchement moulu",
+                  "Huile de carotte",
+                  "Huile d’avocat",
+                  "Vitamine E",
+                  "Parfum aux notes de café"
+            ],
+            "benefits": [
+                  "Une exfoliation gourmande au sucre et au café.",
+                  "Laisse la peau du corps lisse au toucher après un rinçage soigneux."
+            ],
+            "audience": "Peaux normales, non sensibles · corps uniquement"
+      },
+      "Cheesecake Fondant": {
+            "ingredients": [
+                  "Sucre fin",
+                  "Huile de coco",
+                  "Huile de rose musquée",
+                  "Vitamine E",
+                  "Parfum aux notes de cheesecake"
+            ],
+            "benefits": [
+                  "Exfolie en douceur lorsque les grains sont massés sans pression.",
+                  "Dépose un toucher soyeux et une délicate note pâtissière."
+            ],
+            "audience": "Peaux normales, non irritées · corps uniquement"
+      },
+      "The Revolution of She": {
+            "ingredients": [
+                  "Huile de coco",
+                  "Huile d’amande douce",
+                  "Beurre de karité",
+                  "Vitamine E"
+            ],
+            "benefits": [
+                  "Un rituel huileux qui apporte confort et souplesse.",
+                  "Un fini satiné, à doser en petites quantités selon la peau."
+            ],
+            "audience": "Profil de peau à confirmer après vérification de la formule"
+      },
+      "Sérum Anti-Pellicules": {
+            "ingredients": [
+                  "Huile de jojoba",
+                  "Huile d’olive",
+                  "Huile de coco",
+                  "Beurre de karité",
+                  "Protéine de riz"
+            ],
+            "benefits": [
+                  "Une texture riche en huiles végétales pour le soin des racines.",
+                  "Accompagne le confort du cuir chevelu ; l’effet antipelliculaire reste à valider."
+            ],
+            "audience": "Cuir chevelu · efficacité et tolérance à confirmer"
+      },
+      "Sérum Royal Ivoirien": {
+            "ingredients": [
+                  "Huile de coco",
+                  "Huile d’olive",
+                  "Beurre de karité",
+                  "Vitamine E"
+            ],
+            "benefits": [
+                  "Apporte de la souplesse aux longueurs en manque de confort.",
+                  "Laisse les cheveux plus faciles à discipliner et délicatement brillants."
+            ],
+            "audience": "Longueurs sèches, bouclées ou frisées"
+      }
+};
 
-    <p>
-      Faire mousser sur la peau humide,
-      puis rincer soigneusement à l'eau.
-      Éviter le contact avec les yeux.
-    </p>
-  </section>
-
-  <footer class="detail-footer">
-    © Éclat de Coco Official
-    <br>
-    Fabriqué en Côte d'Ivoire
-  </footer>
-
-
-<script>
-let detailName = "";
-let detailPrice = 0;
-let detailQuantity = 1;
-
-// Limite provisoire basée sur les données du catalogue.
-// Elle ne représente pas un stock réel synchronisé.
-let detailStockLimit = 100;
-
-function readDetailCart() {
-  try {
-    const stored = JSON.parse(
-      localStorage.getItem("cart") || "[]"
-    );
-    return Array.isArray(stored) ? stored : [];
-  } catch (error) {
-    return [];
-  }
-}
-
-function changeDetailQty(change) {
-  if (!detailName) return;
-
-  const cart = readDetailCart();
-  const existing = cart.find(
-    item => item.name === detailName
-  );
-
-  const alreadyInCart = existing
-    ? existing.quantity
-    : 0;
-
-  const newQty = detailQuantity + change;
-
-  if (
-    newQty < 1 ||
-    alreadyInCart + newQty > detailStockLimit
-  ) {
-    return;
-  }
-
-  detailQuantity = newQty;
-
-  document.getElementById("detailQty").textContent =
-    detailQuantity;
-}
-
-function addDetailToCart() {
-  const message = document.getElementById("detailMessage");
-
-  if (!detailName || !detailPrice) {
-    message.textContent = "Produit indisponible.";
-    return;
-  }
-
-  const cart = readDetailCart();
-
-  const existing = cart.find(
-    item => item.name === detailName
-  );
-
-  const currentQty = existing
-    ? existing.quantity
-    : 0;
-
-  if (currentQty + detailQuantity > detailStockLimit) {
-    message.textContent =
-      "La quantité maximale autorisée est atteinte.";
-    return;
-  }
-
-  if (existing) {
-    existing.quantity += detailQuantity;
-  } else {
-    cart.push({
-      name: detailName,
-      price: detailPrice,
-      quantity: detailQuantity
-    });
-  }
-
-  try {
-    localStorage.setItem("cart", JSON.stringify(cart));
-
-    message.textContent =
-      "Ajouté au panier ✓ Retrouvez votre sélection dans la boutique.";
-
-    detailQuantity = 1;
-    document.getElementById("detailQty").textContent = "1";
-
-  } catch (error) {
-    message.textContent =
-      "Impossible d'enregistrer le panier.";
-  }
-}
-
-async function loadProductDetails() {
-  const addButton = document.querySelector(".detail-add");
-  const title = document.querySelector(".detail-title");
-  const message = document.getElementById("detailMessage");
-
-  addButton.disabled = true;
-  title.textContent = "Chargement du produit...";
-
-  const selectedName =
-    new URLSearchParams(window.location.search).get("product")
-    || "Rose & Vanille";
-
-  try {
-    // Récupérer les informations déjà présentes dans shop.html
-    const response = await fetch("shop.html", {
-      cache: "no-store"
-    });
-
-    if (!response.ok) {
-      throw new Error("Catalogue inaccessible");
-    }
-
-    const html = await response.text();
-
-    const catalog = new DOMParser().parseFromString(
-      html,
-      "text/html"
-    );
-
-    const cards = Array.from(
-      catalog.querySelectorAll(
-        ".product-card.product[data-name]"
-      )
-    );
-
-    const card = cards.find(
-      item => item.dataset.name === selectedName
-    );
-
-    if (!card) {
-      throw new Error("Produit introuvable");
-    }
-
-    const displayName =
-      card.querySelector("h3")?.textContent.trim()
-      || selectedName;
-
-    const description =
-      card.querySelector(".description")?.textContent.trim()
-      || "";
-
-    const image = card.querySelector("img");
-
-    const priceText =
-      card.querySelector(".price")?.textContent || "";
-
-    const price = Number(
-      priceText.replace(/\D/g, "")
-    );
-
-    if (!image || !price) {
-      throw new Error("Informations manquantes");
-    }
-
-    detailName = selectedName;
-    detailPrice = price;
-
-    const declaredStock = Number(card.dataset.stock);
-
-    detailStockLimit =
-      Number.isInteger(declaredStock) && declaredStock > 0
-        ? declaredStock
-        : 100;
-
-    const categories = {
+    const categoryNames = {
       "savons": "Savons artisanaux",
       "lotions": "Lotions naturelles",
       "beurres": "Beurres corporels",
@@ -516,70 +515,188 @@ async function loadProductDetails() {
       "creme": "Crème hydratante"
     };
 
-    const category = card.dataset.category;
+    let detailName = "";
+    let detailPrice = 0;
+    let detailQuantity = 1;
+    let detailStockLimit = 100; // Plafond temporaire de l'ancien catalogue, non synchronisé.
 
-    document.querySelector(".detail-category").textContent =
-      categories[category] || "Éclat de Coco";
+    function readDetailCart() {
+      try {
+        const stored = JSON.parse(localStorage.getItem("cart") || "[]");
+        return Array.isArray(stored) ? stored : [];
+      } catch (error) { return []; }
+    }
 
-    title.textContent = displayName;
+    function quantityInCart() {
+      const item = readDetailCart().find(product => product.name === detailName);
+      return item ? Number(item.quantity) || 0 : 0;
+    }
 
-    const detailImage = document.querySelector(".detail-photo");
-    detailImage.src = image.getAttribute("src");
-    detailImage.alt = image.alt || displayName;
+    function updateQuantityButtons() {
+      document.getElementById("detailQty").textContent = detailQuantity;
+      document.getElementById("minusDetail").disabled = detailQuantity <= 1;
+      document.getElementById("plusDetail").disabled = !detailName ||
+        quantityInCart() + detailQuantity >= detailStockLimit;
+    }
 
-    const format =
-      card.querySelector(".format")?.textContent.trim()
-      || "";
+    function changeDetailQty(amount) {
+      if (!detailName) return;
+      const next = detailQuantity + amount;
+      if (next < 1 || quantityInCart() + next > detailStockLimit) return;
+      detailQuantity = next;
+      updateQuantityButtons();
+    }
 
-    document.querySelector(".detail-price").textContent =
-      price.toLocaleString("fr-FR") +
-      " FCFA" +
-      (format ? " · " + format : "");
-
-    document.querySelector(".detail-description").textContent =
-      description;
-
-    document.title = displayName + " | Éclat de Coco";
-
-    // Adapter le texte situé sous la fiche
-    const section = document.querySelector(".detail-section");
-
-    if (section) {
-      const headings = section.querySelectorAll("h2");
-      const paragraphs = section.querySelectorAll("p");
-
-      if (headings[0]) {
-        headings[0].textContent = "À propos de " + displayName;
+    function addDetailToCart() {
+      const message = document.getElementById("detailMessage");
+      if (!detailName || detailPrice <= 0) {
+        message.textContent = "Produit indisponible.";
+        return;
       }
 
-      if (paragraphs[0]) {
-        paragraphs[0].textContent = description;
+      const cart = readDetailCart();
+      const item = cart.find(product => product.name === detailName);
+      const already = item ? Number(item.quantity) || 0 : 0;
+      if (already + detailQuantity > detailStockLimit) {
+        message.textContent = "La quantité maximale autorisée est atteinte.";
+        return;
       }
 
-      // Ne pas afficher des instructions pour savon
-      // sur une lotion, un sérum ou un autre soin.
-      if (category !== "savons") {
-        if (headings[1]) headings[1].remove();
-        if (paragraphs[1]) paragraphs[1].remove();
+      if (item) {
+        item.quantity = already + detailQuantity;
+        item.price = detailPrice;
+      } else {
+        cart.push({ name: detailName, price: detailPrice, quantity: detailQuantity });
+      }
+
+      try {
+        localStorage.setItem("cart", JSON.stringify(cart));
+        message.textContent = "Ajouté au panier ✓ Retrouvez votre sélection dans la boutique.";
+        if (typeof gtag === "function") {
+          gtag("event", "add_to_cart", {
+            currency: "XOF", value: detailPrice * detailQuantity,
+            items: [{ item_name: detailName, price: detailPrice, quantity: detailQuantity }]
+          });
+        }
+        detailQuantity = 1;
+        document.getElementById("addDetail").disabled =
+          quantityInCart() >= detailStockLimit;
+        updateQuantityButtons();
+      } catch (error) {
+        message.textContent = "Impossible d’enregistrer le panier pour le moment.";
       }
     }
 
-    addButton.disabled = false;
+    function buildDetailRow(title, content, open) {
+      const details = document.createElement("details");
+      if (open) details.open = true;
+      const summary = document.createElement("summary");
+      summary.textContent = title;
+      details.append(summary);
 
-  } catch (error) {
-    title.textContent = "Produit indisponible";
+      if (Array.isArray(content)) {
+        // Les ingrédients sont présentés avec des points médians.
+        if (title === "Ingrédients phares") {
+          const text = document.createElement("p");
+          text.textContent = content.join(" · ");
+          details.append(text);
+        } else {
+          const list = document.createElement("ul");
+          content.forEach(function(line) {
+            const item = document.createElement("li");
+            item.textContent = line;
+            list.append(item);
+          });
+          details.append(list);
+        }
+      } else {
+        const text = document.createElement("p");
+        text.textContent = content;
+        details.append(text);
+      }
+      return details;
+    }
 
-    document.querySelector(".detail-description").textContent =
-      "Impossible de charger cette fiche. Veuillez retourner à la boutique.";
+    async function loadProductDetails() {
+      const addButton = document.getElementById("addDetail");
+      const heading = document.getElementById("productTitle");
+      const message = document.getElementById("detailMessage");
+      const selectedName = new URLSearchParams(location.search).get("product") || "Rose & Vanille";
 
-    message.textContent =
-      "Les informations du produit n'ont pas pu être chargées.";
+      try {
+        const response = await fetch("shop.html", { cache: "no-store" });
+        if (!response.ok) throw new Error("Catalogue inaccessible");
+        const catalog = new DOMParser().parseFromString(await response.text(), "text/html");
+        const cards = [...catalog.querySelectorAll(".product-card.product[data-name]")];
+        const card = cards.find(entry => entry.dataset.name === selectedName);
+        const details = detailData[selectedName];
+        if (!card || !details) throw new Error("Produit ou fiche introuvable");
 
-    console.error("Erreur fiche produit :", error);
-  }
-}
+        const image = card.querySelector("img");
+        const rawPrice = card.querySelector(".price")?.textContent || "";
+        const price = Number(rawPrice.replace(/\D/g, ""));
+        if (!image || !price) throw new Error("Informations de vente manquantes");
 
-loadProductDetails();
-</script>
+        detailName = selectedName;
+        detailPrice = price;
+        const declaredStock = card.getAttribute("data-stock");
+        // Si le catalogue n'indique pas de stock, utiliser son plafond actuel de 100.
+        // Cela ne garantit pas la disponibilité réelle.
+        detailStockLimit = /^\d+$/.test(declaredStock || "")
+          ? Number(declaredStock) : 100;
+
+        const displayName = card.querySelector("h3")?.textContent.trim() || selectedName;
+        const description = card.querySelector(".description")?.textContent.trim() || "";
+        const format = card.querySelector(".format")?.textContent.trim() || "";
+        document.getElementById("productCategory").textContent = categoryNames[card.dataset.category] || "Éclat de Coco";
+        heading.textContent = displayName;
+        const photo = document.getElementById("productPhoto");
+        photo.src = image.getAttribute("src");
+        photo.alt = image.alt || displayName;
+        document.getElementById("productPrice").textContent =
+          price.toLocaleString("fr-FR") + " FCFA" + (format ? " · " + format : "");
+        document.getElementById("productDescription").textContent = description;
+        document.title = displayName + " | Éclat de Coco";
+
+        const section = document.getElementById("detailSection");
+        section.replaceChildren(
+          buildDetailRow("Ingrédients phares", details.ingredients, true),
+          buildDetailRow("Bienfaits", details.benefits, true)
+        );
+        if (details.audience) {
+          const fit = document.createElement("div");
+          fit.className = "detail-fit";
+          const fitHeading = document.createElement("strong");
+          fitHeading.textContent = card.dataset.category === "serums-cheveux" || card.dataset.category === "masques"
+            ? "Pour quels cheveux ?" : card.dataset.category === "scrubs" ? "Pour quel usage ?" : "Pour quel type de peau ?";
+          const fitText = document.createElement("span");
+          fitText.textContent = details.audience;
+          fit.append(fitHeading, fitText);
+          section.append(fit);
+        }
+        // Note de prudence : les catégories de peau suggérées ne prouvent
+        // pas la tolérance ou la sécurité de la formulation finie.
+        const note = document.createElement("p");
+        note.className = "detail-footnote";
+        note.textContent = "Ingrédients phares : sélection non exhaustive. Composition complète et précautions : voir l’étiquette du produit.";
+        section.append(note);
+        addButton.disabled = detailStockLimit <= quantityInCart();
+        if (addButton.disabled) message.textContent = "Quantité maximale atteinte pour ce produit.";
+        updateQuantityButtons();
+      } catch (error) {
+        heading.textContent = "Produit indisponible";
+        document.getElementById("productDescription").textContent =
+          "Cette fiche ne peut pas être chargée. Retournez à la boutique pour consulter le catalogue.";
+        message.textContent = "Impossible de charger les informations du produit.";
+        addButton.disabled = true;
+        console.error("Erreur fiche produit :", error);
+      }
+    }
+
+    document.getElementById("minusDetail").addEventListener("click", () => changeDetailQty(-1));
+    document.getElementById("plusDetail").addEventListener("click", () => changeDetailQty(1));
+    document.getElementById("addDetail").addEventListener("click", addDetailToCart);
+    loadProductDetails();
+  </script>
 </body>
 </html>

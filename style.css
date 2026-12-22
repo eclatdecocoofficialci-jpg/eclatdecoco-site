@@ -1296,3 +1296,123 @@ footer{
     grid-template-columns: 1fr;
   }
 }
+/* ===== AJUSTEMENT CARTES + HERO MOBILE ===== */
+
+/* description plus courte visuellement */
+.description{
+  font-size:0.88rem;
+  line-height:1.55;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  min-height:4.2em;
+  margin-bottom:12px;
+}
+
+/* boutons sous la carte */
+.product-actions{
+  display:flex;
+  gap:10px;
+  margin-top:16px;
+}
+
+.add-cart-btn,
+.details-btn{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:11px 10px;
+  border-radius:12px;
+  font-size:0.82rem;
+  text-decoration:none;
+  cursor:pointer;
+  transition:0.25s ease;
+}
+
+.add-cart-btn{
+  background:#b8894b;
+  color:#fff;
+  border:none;
+}
+
+.details-btn{
+  background:#fffaf6;
+  color:#7a5633;
+  border:1px solid #dcc4ad;
+}
+
+.add-cart-btn:hover,
+.details-btn:hover{
+  transform:translateY(-2px);
+}
+
+/* HERO plus petit sur téléphone */
+@media(max-width:768px){
+
+  .hero{
+    height:320px !important;
+    padding:0 16px !important;
+    background-position:center center !important;
+  }
+
+  .brand-name{
+    font-size:1.9rem !important;
+    line-height:1.15 !important;
+  }
+
+  .hero-text{
+    font-size:0.82rem !important;
+    line-height:1.5 !important;
+    max-width:92% !important;
+    margin:10px auto 0 !important;
+  }
+
+  /* 2 produits par ligne sur téléphone */
+  .products{
+    grid-template-columns:repeat(2, minmax(0,1fr)) !important;
+    gap:16px !important;
+  }
+
+  .product-card{
+    padding:14px !important;
+    border-radius:22px !important;
+  }
+
+  .product-card img{
+    height:170px !important;
+  }
+
+  .product-content{
+    padding:18px 6px 10px !important;
+  }
+
+  .product-content h3{
+    font-size:1rem !important;
+    margin-bottom:10px !important;
+  }
+
+  .description{
+    font-size:0.8rem !important;
+    min-height:3.8em !important;
+  }
+
+  .price{
+    font-size:1rem !important;
+  }
+
+  /* sur petit écran on empile les boutons */
+  .product-actions{
+    flex-direction:column;
+    gap:8px;
+  }
+
+  .add-cart-btn,
+  .details-btn{
+    width:100%;
+    font-size:0.8rem;
+    padding:10px 8px;
+  }
+}

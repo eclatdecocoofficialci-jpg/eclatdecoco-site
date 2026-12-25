@@ -80,7 +80,7 @@
     <p>Votre panier est vide.</p>
   </div>
 
-  <p class="total" id="total">Total : 0 FCFA</p>
+
 
   <h3>Informations client</h3>
 
@@ -92,20 +92,55 @@
   inputmode="numeric"
   autocomplete="tel"
 >
-  <textarea id="address" placeholder="Adresse de livraison"></textarea>
+<textarea id="address" placeholder="Adresse de livraison"></textarea>
 
-  <div class="note">
-    <p>Livraison : à partir de 2 000 FCFA selon votre commune.</p>
-    <p>Paiement à la livraison.</p>
-  </div>
+<!-- TOTAL DE LA COMMANDE -->
+<div style="
+  width: 100%;
+  box-sizing: border-box;
+  background: #f8f0e8;
+  border: 1px solid #d8c5b3;
+  border-radius: 12px;
+  padding: 20px 15px;
+  margin: 18px 0;
+  text-align: center;
+">
 
-  <div class="cart-thankyou">
-    <h3>Merci pour votre achat</h3>
-    <p>
-      Merci de faire partie de l’univers Éclat de Coco.
-      Chaque commande est préparée avec soin, élégance et ingrédients naturels soigneusement sélectionnés.
-    </p>
-    <h4 style="
+  <p style="
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: #80613f;
+    margin: 0 0 10px;
+  ">
+    TOTAL DE VOTRE PANIER
+  </p>
+
+  <p id="total" style="
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    font-weight: 800;
+    color: #593e28;
+  ">
+    Total : 0 FCFA
+  </p>
+
+</div>
+
+<!-- INFORMATIONS DE LIVRAISON -->
+<div class="note">
+  <p>Livraison : à partir de 2 000 FCFA selon votre commune.</p>
+  <p>Paiement à la livraison.</p>
+</div>
+ <div class="cart-thankyou">
+<p>
+    Merci de faire partie de l'univers Éclat de Coco Official
+    Chaque commande est préparée avec le plus grand soin !
+  </p>
+
+  <h4 style="
     font-size: 12px;
     font-weight: normal;
     line-height: 1.7;
@@ -113,22 +148,20 @@
     text-align: center;
     margin: 12px 0 0;
   ">
-    votre commande est livrée à Abidjan
-    sous 24 à 48 heures après confirmation,
+    Livraison à Abidjan sous 24 à 48 heures
+    après confirmation de votre commande,
     pour les produits disponibles.
   </h4>
-  </div>
-  
-
-
-
 
 </div>
 
-<button type="button" class="confirm-btn" id="confirmOrderBtn">
- Confirmé ma commande 
+<button
+  type="button"
+  class="confirm-btn"
+  id="confirmOrderBtn">
+  Confirmer ma commande
 </button>
-  
+
 </aside>
 
 <section class="hero">

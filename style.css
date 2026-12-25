@@ -1416,3 +1416,65 @@ footer{
     padding:10px 8px;
   }
 }
+/* PANIER COMPACT - ECLAT DE COCO */
+
+#cartItems .cart-item-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto auto 24px;
+  align-items: center;
+  gap: 10px;
+  padding: 17px 0;
+  border-bottom: 1px solid #eee3d8;
+  background: transparent;
+}
+
+.cart-item-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #49392c;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cart-item-quantity {
+  font-size: 13px;
+  color: #9b7448;
+  white-space: nowrap;
+}
+
+.cart-item-subtotal {
+  font-size: 14px;
+  font-weight: 700;
+  color: #593e28;
+  white-space: nowrap;
+  text-align: right;
+}
+
+#cartItems .cart-item-row .remove-btn {
+  position: static !important;
+  transform: none !important;
+  margin: 0;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+/* Adaptation téléphone */
+
+@media (max-width: 600px) {
+
+  #cartItems .cart-item-row {
+    gap: 6px;
+  }
+
+  .cart-item-name {
+    font-size: 12px;
+  }
+
+  .cart-item-quantity,
+  .cart-item-subtotal {
+    font-size: 12px;
+  }
+
+}

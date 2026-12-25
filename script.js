@@ -211,16 +211,30 @@ function renderCart(){
     if(qtySpan) qtySpan.innerText = item.quantity;
 
     cartItems.innerHTML += `
-      <div class="cart-item">
-        <div>
-          <h4>${item.name}</h4>
-          <p>Quantité : ${item.quantity}</p>
-          <p>Sous-total : ${(item.price * item.quantity).toLocaleString()} FCFA</p>
-        </div>
-        <button class="remove-btn" onclick="removeItem('${item.name}')">×</button>
-      </div>
-    `;
-  });
+  <div class="cart-item cart-item-row">
+
+    <span class="cart-item-name">
+      ${item.name}
+    </span>
+
+    <span class="cart-item-quantity">
+      ×${item.quantity}
+    </span>
+
+    <strong class="cart-item-subtotal">
+      ${(item.price * item.quantity).toLocaleString("fr-FR")} FCFA
+    </strong>
+
+    <button
+      type="button"
+      class="remove-btn"
+      onclick="removeItem('${item.name}')"
+      aria-label="Supprimer le produit">
+      ×
+    </button>
+
+  </div>
+`;
 
   totalEl.innerText = "Total : " + total.toLocaleString() + " FCFA";
   updateCartCount();

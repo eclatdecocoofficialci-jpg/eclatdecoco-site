@@ -30,6 +30,18 @@
     .detail-title { font-size: 35px; font-weight: normal; line-height: 1.2; margin: 15px 0; }
     .detail-price { font-size: 23px; color: #9b7448; margin: 18px 0; }
     .detail-description { font-size: 16px; line-height: 1.8; color: #6a594c; margin-bottom: 28px; }
+
+    /* Choix du grammage / volume */
+    .detail-formats { margin: 0 0 24px; }
+    .detail-format-label { margin: 0 0 12px; color: #62472d; font-size: 14px; }
+    .detail-format-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .detail-format-choice { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+      min-height: 76px; padding: 12px 8px; background: #fff; color: #62472d; border: 1px solid #dfcdbc;
+      border-radius: 12px; font: inherit; cursor: pointer; text-align: center; }
+    .detail-format-choice[aria-pressed="true"] { border: 2px solid #9b7448; background: #fbf5ee; }
+    .detail-format-choice strong { font-size: 15px; font-weight: 500; }
+    .detail-format-choice span { font-size: 12px; color: #8b7158; }
+    .detail-format-choice:focus-visible { outline: 2px solid #9b7448; outline-offset: 3px; }
     .detail-quantity { display: flex; align-items: center; gap: 20px; margin: 20px 0; }
     .quantity-controls { display: flex; align-items: center; border: 1px solid #ddcbbb; border-radius: 8px; overflow: hidden; }
     .quantity-controls button { border: none; background: #fffaf6; padding: 13px 17px; font-size: 19px; cursor: pointer; color: #634a32; }
@@ -88,6 +100,12 @@
         <h1 class="detail-title" id="productTitle">Chargement du produit…</h1>
         <p class="detail-price" id="productPrice"></p>
         <p class="detail-description" id="productDescription"></p>
+
+        <!-- Visible uniquement pour les Body Butters et les lotions -->
+        <div class="detail-formats" id="detailFormats" hidden>
+          <p class="detail-format-label">Choisissez votre format</p>
+          <div class="detail-format-options" id="detailFormatOptions" role="group" aria-label="Choisir un format"></div>
+        </div>
         <div class="detail-quantity">
           <span>Quantité</span>
           <div class="quantity-controls">
@@ -173,6 +191,7 @@
         ],
         "benefits": [
             "Les fines particules de café apportent un léger effet exfoliant.",
+          "Aide à éliminer les cellules mortes et à raviver l’éclat naturel de la peau, pour un teint d’apparence plus uniforme et lumineux.",
             "Un rituel gourmand pour une agréable sensation de peau nette et fraîche."
         ],
         "zones": "Visage · Corps",
@@ -554,6 +573,23 @@
       "creme": "Crème hydratante"
     };
 
+
+    // Formats disponibles : mêmes noms que les produits dans shop.html.
+    // Les noms du panier incluent le format : « Nom du produit — 150 g ».
+    const formatsParProduit = {
+      "Rose & Vanille Butter": [{ size: "150 g", price: 6000 }, { size: "250 g", price: 10000 }],
+      "Bubble Gum Butter": [{ size: "150 g", price: 6000 }, { size: "250 g", price: 10000 }],
+      "Calin d’Orange Butter": [{ size: "150 g", price: 6000 }, { size: "250 g", price: 10000 }],
+      "El Mango Butter": [{ size: "150 g", price: 6000 }, { size: "250 g", price: 10000 }],
+      "Eclat Naturel Coco Butter": [{ size: "150 g", price: 6000 }, { size: "250 g", price: 10000 }],
+      "Baby Rose": [{ size: "100 ml", price: 5000 }, { size: "250 ml", price: 10000 }],
+      "Bubble Gum": [{ size: "100 ml", price: 5000 }, { size: "250 ml", price: 10000 }],
+      "Lotion Câlin d’Orange": [{ size: "100 ml", price: 5000 }, { size: "250 ml", price: 10000 }],
+      "El Mango": [{ size: "100 ml", price: 5000 }, { size: "250 ml", price: 10000 }]
+    };
+
+    let detailBaseName = "";
+    let selectedFormat = "";
     let detailName = "";
     let detailPrice = 0;
     let detailQuantity = 1;
@@ -567,8 +603,65 @@
     }
 
     function quantityInCart() {
-      const item = readDetailCart().find(product => product.name === detailName);
+      const items = readDetailCart();
+      // Plafond provisoire partagé entre les formats du même produit.
+      // À remplacer par des stocks distincts quand ils seront confirmés.
+      if (formatsParProduit[detailBaseName]) {
+        return items.reduce((sum, item) => {
+          const sameProduct = item.name === detailBaseName ||
+            item.name.startsWith(detailBaseName + " — ");
+          return sum + (sameProduct ? (Number(item.quantity) || 0) : 0);
+        }, 0);
+      }
+      const item = items.find(product => product.name === detailName);
       return item ? Number(item.quantity) || 0 : 0;
+    }
+
+    function showSelectedFormat(size) {
+      const options = formatsParProduit[detailBaseName];
+      if (!options) return;
+      const selection = options.find(option => option.size === size);
+      if (!selection) return;
+
+      selectedFormat = selection.size;
+      detailName = detailBaseName + " — " + selection.size;
+      detailPrice = selection.price;
+      detailQuantity = 1;
+      document.getElementById("productPrice").textContent =
+        selection.price.toLocaleString("fr-FR") + " FCFA · " + selection.size;
+      document.querySelectorAll(".detail-format-choice").forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.size === selection.size));
+      });
+      document.getElementById("detailMessage").textContent = "";
+      document.getElementById("addDetail").disabled = quantityInCart() >= detailStockLimit;
+      updateQuantityButtons();
+    }
+
+    function displayFormatChoices() {
+      const choices = formatsParProduit[detailBaseName];
+      const container = document.getElementById("detailFormatOptions");
+      const wrapper = document.getElementById("detailFormats");
+      container.replaceChildren();
+      wrapper.hidden = !choices;
+      if (!choices) return;
+
+      choices.forEach(option => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "detail-format-choice";
+        button.dataset.size = option.size;
+        button.setAttribute("aria-pressed", "false");
+        const sizeLabel = document.createElement("strong");
+        sizeLabel.textContent = option.size;
+        const priceLabel = document.createElement("span");
+        priceLabel.textContent = option.price.toLocaleString("fr-FR") + " FCFA";
+        button.append(sizeLabel, priceLabel);
+        button.addEventListener("click", () => showSelectedFormat(option.size));
+        container.append(button);
+      });
+      // Le format courant du catalogue est sélectionné par défaut.
+      const defaultSize = detailBaseName.endsWith(" Butter") ? "250 g" : "100 ml";
+      showSelectedFormat(defaultSize);
     }
 
     function updateQuantityButtons() {
@@ -595,14 +688,14 @@
 
       const cart = readDetailCart();
       const item = cart.find(product => product.name === detailName);
-      const already = item ? Number(item.quantity) || 0 : 0;
+      const already = quantityInCart();
       if (already + detailQuantity > detailStockLimit) {
         message.textContent = "La quantité maximale autorisée est atteinte.";
         return;
       }
 
       if (item) {
-        item.quantity = already + detailQuantity;
+        item.quantity = (Number(item.quantity) || 0) + detailQuantity;
         item.price = detailPrice;
       } else {
         cart.push({ name: detailName, price: detailPrice, quantity: detailQuantity });
@@ -676,6 +769,7 @@
         const price = Number(rawPrice.replace(/\D/g, ""));
         if (!image || !price) throw new Error("Informations de vente manquantes");
 
+        detailBaseName = selectedName;
         detailName = selectedName;
         detailPrice = price;
         const declaredStock = card.getAttribute("data-stock");
@@ -696,6 +790,9 @@
           price.toLocaleString("fr-FR") + " FCFA" + (format ? " · " + format : "");
         document.getElementById("productDescription").textContent = description;
         document.title = displayName + " | Éclat de Coco Official";
+
+        // Pour les 9 produits concernés, le prix dépend du format choisi.
+        displayFormatChoices();
 
         const section = document.getElementById("detailSection");
         section.replaceChildren(

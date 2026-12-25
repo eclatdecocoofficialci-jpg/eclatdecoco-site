@@ -189,14 +189,16 @@ if(change > 0 && typeof gtag === "function"){
   renderCart();
 }
 
+
 function renderCart(){
+
   const cartItems = document.getElementById("cartItems");
   const totalEl = document.getElementById("total");
 
   cartItems.innerHTML = "";
   total = 0;
 
-  document.querySelectorAll(".qty-box span").forEach(span=>{
+  document.querySelectorAll(".qty-box span").forEach(span => {
     span.innerText = "0";
   });
 
@@ -204,40 +206,49 @@ function renderCart(){
     cartItems.innerHTML = "<p>Votre panier est vide.</p>";
   }
 
-  cart.forEach(item=>{
+  cart.forEach(item => {
+
     total += item.price * item.quantity;
 
     const qtySpan = document.getElementById("qty-" + item.name);
-    if(qtySpan) qtySpan.innerText = item.quantity;
+
+    if(qtySpan){
+      qtySpan.innerText = item.quantity;
+    }
 
     cartItems.innerHTML += `
-  <div class="cart-item cart-item-row">
+      <div class="cart-item cart-item-row">
 
-    <span class="cart-item-name">
-      ${item.name}
-    </span>
+        <span class="cart-item-name">
+          ${item.name}
+        </span>
 
-    <span class="cart-item-quantity">
-      ×${item.quantity}
-    </span>
+        <span class="cart-item-quantity">
+          ×${item.quantity}
+        </span>
 
-    <strong class="cart-item-subtotal">
-      ${(item.price * item.quantity).toLocaleString("fr-FR")} FCFA
-    </strong>
+        <strong class="cart-item-subtotal">
+          ${(item.price * item.quantity).toLocaleString("fr-FR")} FCFA
+        </strong>
 
-    <button
-      type="button"
-      class="remove-btn"
-      onclick="removeItem('${item.name}')"
-      aria-label="Supprimer le produit">
-      ×
-    </button>
+        <button
+          type="button"
+          class="remove-btn"
+          onclick="removeItem('${item.name}')"
+          aria-label="Supprimer le produit">
+          ×
+        </button>
 
-  </div>
-`;
+      </div>
+    `;
 
-  totalEl.innerText = "Total : " + total.toLocaleString() + " FCFA";
+  });
+
+  totalEl.innerText =
+    "Total : " + total.toLocaleString("fr-FR") + " FCFA";
+
   updateCartCount();
+
 }
 /* AJOUT AU PANIER DEPUIS LES CARTES */
 
